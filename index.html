@@ -68,7 +68,7 @@
       margin: 0 auto;
     }
 
-    /* 2. Vintage Polaroid (Crops out bottom-left IG icon cleanly) */
+    /* 2. Vintage Polaroid */
     .polaroid-wrap {
       margin: 0 auto 24px;
       max-width: 420px;
@@ -109,7 +109,55 @@
       letter-spacing: .01em;
     }
 
-    /* 3. Visual Swap: Aluminum Pole -> Bronze Statue */
+    /* 3. Lore Section (Right below photo) */
+    .lore-sec {
+      margin: 24px 0 28px;
+      padding: 22px 0;
+      border-top: 2px dashed var(--line);
+      border-bottom: 2px dashed var(--line);
+    }
+    .lore-label {
+      font-size: .82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      color: var(--burnt);
+      margin-bottom: 10px;
+    }
+    .fact-box {
+      background: var(--cream-alt);
+      border: 2px solid var(--line);
+      border-left: 5px solid var(--avocado);
+      border-radius: 10px;
+      padding: 18px 18px;
+      margin-bottom: 14px;
+      min-height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .98rem;
+      color: var(--ink);
+      transition: opacity .15s ease;
+    }
+    .fact-box.fade { opacity: .25; }
+    .btn-fact {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 2px solid var(--wood-dark);
+      background: #fff;
+      color: var(--ink);
+      font-size: .88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-fact:hover { background: var(--cream-alt); }
+
+    /* 4. Visual Swap: Aluminum Pole -> Bronze Statue (Below Lore) */
+    .hero-sec {
+      margin-bottom: 28px;
+      padding-bottom: 26px;
+      border-bottom: 2px dashed var(--line);
+    }
     .stage {
       position: relative;
       height: 224px;
@@ -172,37 +220,6 @@
     }
     .btn-swap:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-dark); }
     .upgraded .btn-swap { background: var(--wood-mid); }
-
-    /* 4. Lore Section */
-    .lore-sec { margin: 28px 0; padding: 24px 0; border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); }
-    .lore-label { font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; color: var(--burnt); margin-bottom: 10px; }
-    .fact-box {
-      background: var(--cream-alt);
-      border: 2px solid var(--line);
-      border-left: 5px solid var(--avocado);
-      border-radius: 10px;
-      padding: 18px 18px;
-      margin-bottom: 14px;
-      min-height: 94px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: .98rem;
-      color: var(--ink);
-      transition: opacity .15s ease;
-    }
-    .fact-box.fade { opacity: .25; }
-    .btn-fact {
-      padding: 10px 20px;
-      border-radius: 8px;
-      border: 2px solid var(--wood-dark);
-      background: #fff;
-      color: var(--ink);
-      font-size: .88rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-fact:hover { background: var(--cream-alt); }
 
     /* 5. Pledge Form */
     .pledge-sec { text-align: left; }
@@ -272,8 +289,15 @@
       </div>
     </figure>
 
-    <!-- 3. VISUAL SWAP -->
-    <section id="hero">
+    <!-- 3. LORE SECTION (RIGHT BELOW PHOTO) -->
+    <section class="lore-sec">
+      <div class="lore-label">Poffo Family Festivus Lore</div>
+      <div class="fact-box" id="factBox"></div>
+      <button type="button" class="btn-fact" id="factBtn">What else happened?</button>
+    </section>
+
+    <!-- 4. VISUAL SWAP (BELOW LORE) -->
+    <section class="hero-sec" id="hero">
       <div class="stage" id="stage" title="Click to toggle pole and bronze statue">
         <!-- Aluminum Festivus Pole -->
         <svg class="pole-svg" viewBox="0 0 120 195" xmlns="http://www.w3.org/2000/svg" aria-label="Unadorned Aluminum Festivus Pole">
@@ -333,13 +357,6 @@
       <button type="button" class="btn-swap" id="swapBtn">Upgrade to Bronze</button>
     </section>
 
-    <!-- 4. LORE SECTION -->
-    <section class="lore-sec">
-      <div class="lore-label">The family lore</div>
-      <div class="fact-box" id="factBox"></div>
-      <button type="button" class="btn-fact" id="factBtn">Tell me more</button>
-    </section>
-
     <!-- 5. PLEDGE FORM -->
     <section class="pledge-sec">
       <h2>Pledge to fund the Macho Monument as Your Festivus Miracle.</h2>
@@ -367,7 +384,26 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsf7BZYBWoM6as5p8yqTAcpg6CFnVeBSRLZInAY2ikSxvj-Yma7GHU5_ahzEdH4y4/exec";
     const GOAL = 50000;
 
-    // 1. Aluminum Pole -> Bronze Statue Swap
+    // 1. Rotating Single-Sentence Poffo Facts (4 items)
+    const facts = [
+      "Festivus doesn’t end until the head of household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January.",
+      "Family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups in 1945, turning Feats of Strength into a regular Tuesday in Downers Grove.",
+      "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting; Angelo Poffo filled his Downers Grove basement with iron plates for the exact same reason.",
+      "A Festivus miracle in Downers Grove doesn’t require a much.  Just 7 feet of cast-bronze Randy Savage outside Main Street Station in 2027."
+    ];
+    let fi = 0;
+    const factBox = document.getElementById("factBox");
+    factBox.textContent = facts[0];
+    document.getElementById("factBtn").addEventListener("click", () => {
+      factBox.classList.add("fade");
+      setTimeout(() => {
+        fi = (fi + 1) % facts.length;
+        factBox.textContent = facts[fi];
+        factBox.classList.remove("fade");
+      }, 140);
+    });
+
+    // 2. Aluminum Pole -> Bronze Statue Swap
     const hero = document.getElementById("hero");
     const stage = document.getElementById("stage");
     const cap = document.getElementById("cap");
@@ -391,25 +427,6 @@
 
     swapBtn.addEventListener("click", toggleStatue);
     stage.addEventListener("click", toggleStatue);
-
-    // 2. Rotating Single-Sentence Poffo Facts (4 items)
-    const facts = [
-      "Festivus doesn’t end until the head of household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January.",
-      "Family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups in 1945, turning Feats of Strength into a regular Tuesday in Downers Grove.",
-      "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting; Angelo Poffo filled his Downers Grove basement with iron plates for the exact same reason.",
-      "A Festivus miracle in Downers Grove doesn’t require a much.  Just 7 feet of cast-bronze Randy Savage outside Main Street Station in 2027."
-    ];
-    let fi = 0;
-    const factBox = document.getElementById("factBox");
-    factBox.textContent = facts[0];
-    document.getElementById("factBtn").addEventListener("click", () => {
-      factBox.classList.add("fade");
-      setTimeout(() => {
-        fi = (fi + 1) % facts.length;
-        factBox.textContent = facts[fi];
-        factBox.classList.remove("fade");
-      }, 140);
-    });
 
     // 3. Thermometer & Pledge Form
     const raisedEl = document.getElementById("raised"), fillEl = document.getElementById("fill"), msgEl = document.getElementById("msg"), subBtn = document.getElementById("sub");
