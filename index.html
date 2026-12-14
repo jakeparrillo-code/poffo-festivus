@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poffo Family Festivus | Macho Monument Movement</title>
-  <meta name="description" content="Before Frank Costanza had an aluminum pole, the feats of strength and the airing of the grievances, Downers Grove had the Poffo Family." />
-  <meta property="og:title" content="Poffo Family Festivus — Downers Grove, IL" />
+  <title>A Poffo Family Festivus | Macho Monument Movement</title>
+  <meta name="description" content="Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois." />
+  <meta property="og:title" content="A Poffo Family Festivus — Downers Grove, IL" />
   <meta property="og:description" content="No tinsel. Just bronze civic pride in Downers Grove." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://poffofamilyfestivus.com/" />
@@ -16,12 +16,10 @@
       --bg-page: #ffffff;
       --bg-card: #ffffff;
       --bg-card-alt: #f8fafc;
-      --aluminum-light: #e2e8f0;
       --aluminum-mid: #64748b;
-      --aluminum-dark: #475569;
       --bronze: #b45309;
       --bronze-bright: #d97706;
-      --bronze-glow: rgba(217, 119, 6, 0.2);
+      --bronze-glow: rgba(217, 119, 6, 0.22);
       --text-main: #0f172a;
       --text-body: #334155;
       --text-muted: #64748b;
@@ -53,8 +51,10 @@
       text-align: center;
     }
 
-    /* Interactive Aluminum Pole Stage */
+    /* Interactive Aluminum Pole -> Simplified Bronze Monument Stage */
     .pole-stage {
+      display: block;
+      width: 100%;
       position: relative;
       margin: 0 auto 22px;
       padding: 24px 16px 18px;
@@ -63,7 +63,8 @@
       border-radius: 16px;
       cursor: pointer;
       user-select: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.12s ease;
     }
 
     .pole-stage:hover {
@@ -80,75 +81,54 @@
       box-shadow: 0 0 24px var(--bronze-glow);
     }
 
-    .pole-graphic {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 175px;
+    .stage-visual {
       position: relative;
+      height: 185px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
     }
 
-    .pole-finial {
-      width: 14px;
-      height: 8px;
-      border-radius: 4px 4px 0 0;
-      background: linear-gradient(90deg, #64748b, #f8fafc, #475569);
-      transition: background 0.3s ease;
+    .stage-svg {
+      width: 220px;
+      height: 185px;
+      overflow: visible;
     }
 
-    .pole-shaft {
-      width: 12px;
-      height: 144px;
-      background: linear-gradient(
-        90deg,
-        #475569 0%,
-        #cbd5e1 28%,
-        #ffffff 50%,
-        #94a3b8 75%,
-        #334155 100%
-      );
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
+    .aluminum-layer,
+    .bronze-layer {
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 110px 168px;
     }
 
-    .pole-base {
-      width: 96px;
-      height: 14px;
-      border-radius: 4px 4px 2px 2px;
-      background: linear-gradient(180deg, #94a3b8, #475569);
-      border-top: 1px solid #e2e8f0;
-      transition: background 0.3s ease;
+    .aluminum-layer {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    /* Bronze State for Pole */
-    .pole-stage.bronze-mode .pole-finial {
-      background: linear-gradient(90deg, #78350f, #f59e0b, #451a03);
+    .bronze-layer {
+      opacity: 0;
+      transform: scale(0.92);
     }
 
-    .pole-stage.bronze-mode .pole-shaft {
-      background: linear-gradient(
-        90deg,
-        #78350f 0%,
-        #d97706 30%,
-        #fde68a 50%,
-        #b45309 75%,
-        #451a03 100%
-      );
-      box-shadow: 0 2px 14px rgba(217, 119, 6, 0.3);
+    .pole-stage.bronze-mode .aluminum-layer {
+      opacity: 0;
+      transform: scale(0.94);
     }
 
-    .pole-stage.bronze-mode .pole-base {
-      background: linear-gradient(180deg, #d97706, #78350f);
-      border-top-color: #fde68a;
+    .pole-stage.bronze-mode .bronze-layer {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .pole-caption {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-body);
       min-height: 1.4em;
+      pointer-events: none;
     }
 
     .pole-stage.bronze-mode .pole-caption {
@@ -159,9 +139,11 @@
       display: inline-block;
       margin-top: 4px;
       font-size: 0.74rem;
+      font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      pointer-events: none;
     }
 
     /* Hero Title */
@@ -204,11 +186,11 @@
       font-size: 1.4rem;
       font-weight: 800;
       line-height: 1.25;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       color: var(--text-main);
     }
 
-    .lore-intro {
+    .pledge-intro {
       color: var(--text-body);
       font-size: 0.98rem;
       margin-bottom: 18px;
@@ -496,23 +478,108 @@
 </head>
 <body>
   <main class="container">
-    <!-- BLOCK 1: THE HOOK -->
+    <!-- BLOCK 1: THE POLE -> SIMPLIFIED BRONZE MONUMENT -->
     <div class="center-wrap">
-      <div class="pole-stage" id="poleStage" role="button" tabindex="0" aria-label="Tap the Festivus pole">
-        <div class="pole-graphic">
-          <div class="pole-finial"></div>
-          <div class="pole-shaft"></div>
-          <div class="pole-base"></div>
+      <button type="button" class="pole-stage" id="poleStage" aria-pressed="false" aria-label="Tap the Festivus pole to transform it into the Macho Monument">
+        <div class="stage-visual">
+          <svg class="stage-svg" viewBox="0 0 220 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <defs>
+              <!-- Brushed Aluminum Gradients -->
+              <linearGradient id="alumShaft" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="30%" stop-color="#cbd5e1" />
+                <stop offset="52%" stop-color="#ffffff" />
+                <stop offset="78%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <linearGradient id="alumBase" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+
+              <!-- Cast Bronze Gradients -->
+              <linearGradient id="bronzeStatue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="45%" stop-color="#b45309" />
+                <stop offset="100%" stop-color="#78350f" />
+              </linearGradient>
+              <linearGradient id="bronzeHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#92400e" />
+                <stop offset="50%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#78350f" />
+              </linearGradient>
+              <linearGradient id="bronzePedestal" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#78350f" />
+              </linearGradient>
+            </defs>
+
+            <!-- LAYER 1: UNADORNED ALUMINUM POLE -->
+            <g class="aluminum-layer">
+              <!-- Finial cap -->
+              <rect x="103" y="14" width="14" height="7" rx="3" fill="url(#alumShaft)" />
+              <!-- Shaft -->
+              <rect x="104" y="21" width="12" height="145" fill="url(#alumShaft)" />
+              <!-- Base -->
+              <rect x="62" y="166" width="96" height="14" rx="4" fill="url(#alumBase)" />
+              <line x1="63" y1="167" x2="157" y2="167" stroke="#f8fafc" stroke-width="1" />
+            </g>
+
+            <!-- LAYER 2: SIMPLIFIED GEOMETRIC BRONZE MACHO MONUMENT -->
+            <g class="bronze-layer">
+              <!-- Cowboy Hat Crown & Brim -->
+              <path d="M97 25 C97 16, 123 16, 123 25 L125 32 L95 32 Z" fill="url(#bronzeStatue)" />
+              <path d="M84 31 Q110 36 136 31 Q138 34 133 36 Q110 40 87 36 Q82 34 84 31 Z" fill="url(#bronzeHighlight)" />
+
+              <!-- Head & Beard Silhouette -->
+              <rect x="100" y="36" width="20" height="22" rx="9" fill="url(#bronzeStatue)" />
+              <!-- Wraparound Macho Shades -->
+              <rect x="98" y="41" width="24" height="6" rx="2.5" fill="#451a03" />
+              <rect x="100" y="42.5" width="8" height="3" rx="1" fill="#fde68a" opacity="0.7" />
+              <rect x="112" y="42.5" width="8" height="3" rx="1" fill="#fde68a" opacity="0.7" />
+
+              <!-- Outstretched Arms (Signature Pose) -->
+              <path d="M54 66 L94 64 L126 64 L166 66 L166 78 L126 78 L94 78 L54 78 Z" rx="6" fill="url(#bronzeStatue)" />
+              <!-- Raised Hands -->
+              <circle cx="52" cy="72" r="6.5" fill="url(#bronzeHighlight)" />
+              <circle cx="168" cy="72" r="6.5" fill="url(#bronzeHighlight)" />
+
+              <!-- Minimalist Jacket Fringe (Matches clean vertical lines of pole) -->
+              <line x1="62" y1="78" x2="62" y2="91" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="70" y1="78" x2="70" y2="94" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="78" y1="78" x2="78" y2="91" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="86" y1="78" x2="86" y2="88" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" />
+
+              <line x1="134" y1="78" x2="134" y2="88" stroke="#92400e" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="142" y1="78" x2="142" y2="91" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="150" y1="78" x2="150" y2="94" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="158" y1="78" x2="158" y2="91" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Torso & Championship Belt Accent -->
+              <rect x="94" y="62" width="32" height="46" rx="6" fill="url(#bronzeStatue)" />
+              <rect x="93" y="99" width="34" height="7" rx="2" fill="url(#bronzeHighlight)" />
+              <ellipse cx="110" cy="102.5" rx="7" ry="4.5" fill="#fde68a" />
+
+              <!-- Stance / Legs -->
+              <path d="M95 107 L107 107 L105 154 L91 154 Z" fill="url(#bronzeStatue)" />
+              <path d="M113 107 L125 107 L129 154 L115 154 Z" fill="url(#bronzeStatue)" />
+
+              <!-- Two-Tier Bronze Monument Pedestal -->
+              <rect x="74" y="154" width="72" height="10" rx="3" fill="url(#bronzeHighlight)" />
+              <rect x="58" y="164" width="104" height="16" rx="4" fill="url(#bronzePedestal)" />
+              <line x1="59" y1="165" x2="161" y2="165" stroke="#fde68a" stroke-width="1" />
+            </g>
+          </svg>
         </div>
         <div class="pole-caption" id="poleCaption">An unadorned aluminum pole. High strength-to-weight ratio.</div>
         <span class="tap-hint" id="tapHint">Tap the pole</span>
-      </div>
+      </button>
 
-      <h1>Poffo Family Festivus.</h1>
-      <p class="subhead">Before Frank Costanza had an aluminum pole, the feats of strength and the airing of the grievances, Downers Grove had the Poffo Family.</p>
+      <h1>A Poffo Family Festivus</h1>
+      <p class="subhead">Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.</p>
     </div>
 
-    <!-- BLOCK 2: ROTATING POFFO FAMILY FESTIVUS LORE (ONE AT A TIME) -->
+    <!-- BLOCK 2: ROTATING POFFO FAMILY FESTIVUS LORE -->
     <section class="card">
       <div class="section-kicker">Downers Grove Roots</div>
       <h2>Poffo Family Festivus Lore</h2>
@@ -527,7 +594,7 @@
 
       <div class="lore-footer-row">
         <button type="button" class="btn-lore" id="nextLoreBtn">
-          Show more Poffo Family Festivus lore
+          Show more lore
         </button>
         <span class="lore-counter" id="loreCounter">1 of 10</span>
       </div>
@@ -537,7 +604,7 @@
     <section class="card">
       <div class="section-kicker">The Human Fund, Downers Grove Edition</div>
       <h2>A Donation Has Been Made in Your Name.</h2>
-      <p class="lore-intro">
+      <p class="pledge-intro">
         Skip the gift cards nobody asked for. Pledge your Festivus support toward bringing a 7-foot cast-bronze Randy Savage statue to Downtown Downers Grove in 2027.
       </p>
 
@@ -606,217 +673,221 @@
   </main>
 
   <script>
-    // Replace with your live Google Apps Script Web App URL from alldownerswantsforchristmas.com
-    const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
-    const GOAL_AMOUNT = 50000;
+    document.addEventListener("DOMContentLoaded", () => {
+      // Replace with your live Google Apps Script Web App URL from alldownerswantsforchristmas.com
+      const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+      const GOAL_AMOUNT = 50000;
 
-    // 1. Interactive Pole Toggle
-    const poleStage = document.getElementById("poleStage");
-    const poleCaption = document.getElementById("poleCaption");
-    const tapHint = document.getElementById("tapHint");
-    let isBronze = false;
+      // 1. Interactive Pole -> Simplified Bronze Monument Toggle
+      const poleStage = document.getElementById("poleStage");
+      const poleCaption = document.getElementById("poleCaption");
+      const tapHint = document.getElementById("tapHint");
+      let isBronze = false;
 
-    const machoAudio = new Audio("oh-yeah.mp3");
-
-    function togglePole() {
-      isBronze = !isBronze;
-      poleStage.classList.toggle("bronze-mode", isBronze);
-
-      if (isBronze) {
-        poleCaption.textContent = "“I find tinsel distracting. Bronze, however, is forever.” — OH YEAH!";
-        tapHint.textContent = "Tap again for aluminum";
-        machoAudio.currentTime = 0;
-        machoAudio.play().catch(() => {});
-      } else {
-        poleCaption.textContent = "An unadorned aluminum pole. High strength-to-weight ratio.";
-        tapHint.textContent = "Tap the pole";
+      let machoAudio = null;
+      try {
+        machoAudio = new Audio("oh-yeah.mp3");
+      } catch (e) {
+        machoAudio = null;
       }
-    }
 
-    poleStage.addEventListener("click", togglePole);
-    poleStage.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
+      function togglePole() {
+        isBronze = !isBronze;
+        poleStage.classList.toggle("bronze-mode", isBronze);
+        poleStage.setAttribute("aria-pressed", String(isBronze));
+
+        if (isBronze) {
+          poleCaption.textContent = "“I find tinsel distracting. Bronze, however, is forever.” — OH YEAH!";
+          tapHint.textContent = "Tap again for aluminum";
+          if (machoAudio) {
+            machoAudio.currentTime = 0;
+            machoAudio.play().catch(() => {});
+          }
+        } else {
+          poleCaption.textContent = "An unadorned aluminum pole. High strength-to-weight ratio.";
+          tapHint.textContent = "Tap the pole";
+        }
+      }
+
+      poleStage.addEventListener("click", togglePole);
+
+      // 2. Rotating Poffo Family Festivus Lore (One at a Time)
+      const poffoLore = [
+        {
+          tag: "Angelo Poffo • Feats of Strength",
+          headline: "6,033 Consecutive Sit-Ups",
+          body: "While serving in the U.S. Navy in 1945, family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups over four hours. In Downers Grove, Feats of Strength was just a regular Tuesday."
+        },
+        {
+          tag: "Randy Poffo • DGN Class of ’71",
+          headline: "The Original Airing of Grievances",
+          body: "Long before cutting promos with Mean Gene Okerlund, Downers Grove North catcher Randy Poffo could turn any minor inconvenience into a 90-second masterclass in righteous indignation."
+        },
+        {
+          tag: "Lanny Poffo • DGN Class of ’73",
+          headline: "Festivus Poetry on a Frisbee",
+          body: "Before wrestling as “The Genius,” Lanny Poffo walked the halls of Downers Grove North. On Poffo Family Festivus, holiday verses are written on frisbees instead of greeting cards."
+        },
+        {
+          tag: "Downers Grove Roots",
+          headline: "The Basement Gym Standard",
+          body: "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting. Angelo Poffo filled his Downers Grove basement with iron plates for the exact same reason."
+        },
+        {
+          tag: "Feats of Strength • The Pinfall Rule",
+          headline: "Nobody Pinned Angelo",
+          body: "Official Festivus rules state the holiday cannot end until the head of the household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January."
+        },
+        {
+          tag: "Randy & Lanny • Brothers in Arms",
+          headline: "From DGN Athletics to ICW",
+          body: "Both Randy and Lanny sharpened their competitive edge playing high school sports in Downers Grove before helping build International Championship Wrestling with their dad."
+        },
+        {
+          tag: "Festivus Miracles • Main Street Station",
+          headline: "2027 Bronze Destiny",
+          body: "A Festivus miracle doesn’t require a flashing red light. It only requires a 7-foot cast-bronze Randy Savage standing proud at the Main Street Train Station in 2027."
+        },
+        {
+          tag: "Angelo Poffo • The Masked Miser",
+          headline: "Zero Fluff, Maximum Grit",
+          body: "Angelo wrestled well into his fifties under a mask as The Miser, proving that thrift, toughness, and zero-frills Festivus discipline run deep in the Poffo bloodline."
+        },
+        {
+          tag: "Randy Poffo • Cream of the Crop",
+          headline: "Unjustifiably in a Position",
+          body: "Randy famously explained that the cream always rises to the top. Downers Grove raised the cream of the crop, and it is time our downtown train station reflected that."
+        },
+        {
+          tag: "The Human Fund • Downers Grove",
+          headline: "Bronze Over Tinsel",
+          body: "Tinsel gets tangled and ends up in the vacuum by New Year’s Day. Cast bronze endures for centuries in Downtown Downers Grove."
+        }
+      ];
+
+      let currentLoreIndex = 0;
+      const loreSpotlight = document.getElementById("loreSpotlight");
+      const loreTag = document.getElementById("loreTag");
+      const loreHeadline = document.getElementById("loreHeadline");
+      const loreBody = document.getElementById("loreBody");
+      const loreCounter = document.getElementById("loreCounter");
+      const nextLoreBtn = document.getElementById("nextLoreBtn");
+
+      function showNextLore() {
+        loreSpotlight.classList.add("fading");
+
+        setTimeout(() => {
+          currentLoreIndex = (currentLoreIndex + 1) % poffoLore.length;
+          const item = poffoLore[currentLoreIndex];
+          loreTag.textContent = item.tag;
+          loreHeadline.textContent = item.headline;
+          loreBody.textContent = item.body;
+          loreCounter.textContent = `${currentLoreIndex + 1} of ${poffoLore.length}`;
+          loreSpotlight.classList.remove("fading");
+        }, 150);
+      }
+
+      nextLoreBtn.addEventListener("click", showNextLore);
+
+      // 3. Load Live Pledge Total from Google Sheet
+      const totalRaisedDisplay = document.getElementById("totalRaisedDisplay");
+      const progressFill = document.getElementById("progressFill");
+
+      function updateThermometer(total) {
+        const safeTotal = Number(total) || 0;
+        const pct = Math.min((safeTotal / GOAL_AMOUNT) * 100, 100);
+        totalRaisedDisplay.textContent =
+          "$" + safeTotal.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " pledged";
+        progressFill.style.width = pct + "%";
+      }
+
+      async function fetchPledgeTotal() {
+        if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) return;
+        try {
+          const res = await fetch(SCRIPT_URL);
+          const data = await res.json();
+          if (data && typeof data.total !== "undefined") {
+            updateThermometer(data.total);
+          }
+        } catch (err) {
+          console.warn("Could not fetch live total:", err);
+        }
+      }
+
+      fetchPledgeTotal();
+
+      // 4. Submit Pledge to Google Sheet
+      const pledgeForm = document.getElementById("pledgeForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const formStatus = document.getElementById("formStatus");
+
+      pledgeForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        togglePole();
-      }
-    });
+        const name = document.getElementById("donorName").value.trim();
+        const email = document.getElementById("donorEmail").value.trim();
+        const amount = parseFloat(document.getElementById("pledgeAmount").value);
 
-    // 2. Rotating Poffo Family Festivus Lore (One at a Time)
-    const poffoLore = [
-      {
-        tag: "Angelo Poffo • Feats of Strength",
-        headline: "6,033 Consecutive Sit-Ups",
-        body: "While serving in the U.S. Navy in 1945, family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups over four hours. In Downers Grove, Feats of Strength was just a regular Tuesday."
-      },
-      {
-        tag: "Randy Poffo • DGN Class of ’71",
-        headline: "The Original Airing of Grievances",
-        body: "Long before cutting promos with Mean Gene Okerlund, Downers Grove North catcher Randy Poffo could turn any minor inconvenience into a 90-second masterclass in righteous indignation."
-      },
-      {
-        tag: "Lanny Poffo • DGN Class of ’73",
-        headline: "Festivus Poetry on a Frisbee",
-        body: "Before wrestling as “The Genius,” Lanny Poffo walked the halls of Downers Grove North. On Poffo Family Festivus, holiday verses are written on frisbees instead of greeting cards."
-      },
-      {
-        tag: "Downers Grove Roots",
-        headline: "The Basement Gym Standard",
-        body: "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting. Angelo Poffo filled his Downers Grove basement with iron plates for the exact same reason."
-      },
-      {
-        tag: "Feats of Strength • The Pinfall Rule",
-        headline: "Nobody Pinned Angelo",
-        body: "Official Festivus rules state the holiday cannot end until the head of the household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January."
-      },
-      {
-        tag: "Randy & Lanny • Brothers in Arms",
-        headline: "From DGN Athletics to ICW",
-        body: "Both Randy and Lanny sharpened their competitive edge playing high school sports in Downers Grove before helping build International Championship Wrestling with their dad."
-      },
-      {
-        tag: "Festivus Miracles • Main Street Station",
-        headline: "2027 Bronze Destiny",
-        body: "A Festivus miracle doesn’t require a flashing red light. It only requires a 7-foot cast-bronze Randy Savage standing proud at the Main Street Train Station in 2027."
-      },
-      {
-        tag: "Angelo Poffo • The Masked Miser",
-        headline: "Zero Fluff, Maximum Grit",
-        body: "Angelo wrestled well into his fifties under a mask as The Miser, proving that thrift, toughness, and zero-frills Festivus discipline run deep in the Poffo bloodline."
-      },
-      {
-        tag: "Randy Poffo • Cream of the Crop",
-        headline: "Unjustifiably in a Position",
-        body: "Randy famously explained that the cream always rises to the top. Downers Grove raised the cream of the crop, and it is time our downtown train station reflected that."
-      },
-      {
-        tag: "The Human Fund • Downers Grove",
-        headline: "Bronze Over Tinsel",
-        body: "Tinsel gets tangled and ends up in the vacuum by New Year’s Day. Cast bronze endures for centuries in Downtown Downers Grove."
-      }
-    ];
-
-    let currentLoreIndex = 0;
-    const loreSpotlight = document.getElementById("loreSpotlight");
-    const loreTag = document.getElementById("loreTag");
-    const loreHeadline = document.getElementById("loreHeadline");
-    const loreBody = document.getElementById("loreBody");
-    const loreCounter = document.getElementById("loreCounter");
-    const nextLoreBtn = document.getElementById("nextLoreBtn");
-
-    function showNextLore() {
-      loreSpotlight.classList.add("fading");
-
-      setTimeout(() => {
-        currentLoreIndex = (currentLoreIndex + 1) % poffoLore.length;
-        const item = poffoLore[currentLoreIndex];
-        loreTag.textContent = item.tag;
-        loreHeadline.textContent = item.headline;
-        loreBody.textContent = item.body;
-        loreCounter.textContent = `${currentLoreIndex + 1} of ${poffoLore.length}`;
-        loreSpotlight.classList.remove("fading");
-      }, 150);
-    }
-
-    nextLoreBtn.addEventListener("click", showNextLore);
-
-    // 3. Load Live Pledge Total from Google Sheet
-    const totalRaisedDisplay = document.getElementById("totalRaisedDisplay");
-    const progressFill = document.getElementById("progressFill");
-
-    function updateThermometer(total) {
-      const safeTotal = Number(total) || 0;
-      const pct = Math.min((safeTotal / GOAL_AMOUNT) * 100, 100);
-      totalRaisedDisplay.textContent =
-        "$" + safeTotal.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " pledged";
-      progressFill.style.width = pct + "%";
-    }
-
-    async function fetchPledgeTotal() {
-      if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) return;
-      try {
-        const res = await fetch(SCRIPT_URL);
-        const data = await res.json();
-        if (data && typeof data.total !== "undefined") {
-          updateThermometer(data.total);
-        }
-      } catch (err) {
-        console.warn("Could not fetch live total:", err);
-      }
-    }
-
-    fetchPledgeTotal();
-
-    // 4. Submit Pledge to Google Sheet
-    const pledgeForm = document.getElementById("pledgeForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const formStatus = document.getElementById("formStatus");
-
-    pledgeForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = document.getElementById("donorName").value.trim();
-      const email = document.getElementById("donorEmail").value.trim();
-      const amount = parseFloat(document.getElementById("pledgeAmount").value);
-
-      if (!name || !email || isNaN(amount) || amount <= 0) {
-        formStatus.textContent = "Please enter a valid name, email, and pledge amount.";
-        formStatus.className = "form-status error";
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Logging Festivus Pledge...";
-      formStatus.textContent = "";
-
-      try {
-        if (SCRIPT_URL && !SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
-          await fetch(SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              name,
-              email,
-              amount,
-              source: "poffofamilyfestivus.com"
-            })
-          });
+        if (!name || !email || isNaN(amount) || amount <= 0) {
+          formStatus.textContent = "Please enter a valid name, email, and pledge amount.";
+          formStatus.className = "form-status error";
+          return;
         }
 
-        formStatus.textContent = `A $${amount.toLocaleString()} Festivus pledge has been recorded in your name. OH YEAH!`;
-        formStatus.className = "form-status success";
-        pledgeForm.reset();
-        setTimeout(fetchPledgeTotal, 1200);
-      } catch (err) {
-        formStatus.textContent = "Something went wrong. Try again in a second.";
-        formStatus.className = "form-status error";
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Pledge Festivus Support";
-      }
-    });
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Logging Festivus Pledge...";
+        formStatus.textContent = "";
 
-    // 5. Group Chat Text Shuffler + Copy
-    const shareQuotes = [
-      "I find tinsel distracting. Instead of gifts this year, I pledged to the Macho Man statue in Downers Grove: poffofamilyfestivus.com",
-      "A Festivus donation has been made in your name to the Macho Monument Movement in Downers Grove: poffofamilyfestivus.com",
-      "Before Frank Costanza had an aluminum pole, Downers Grove had the Poffos. Happy Festivus: poffofamilyfestivus.com",
-      "Festivus isn’t over until Downers Grove gets a 7-foot bronze Randy Savage at Main Street Station: poffofamilyfestivus.com"
-    ];
+        try {
+          if (SCRIPT_URL && !SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+            await fetch(SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                name,
+                email,
+                amount,
+                source: "poffofamilyfestivus.com"
+              })
+            });
+          }
 
-    let quoteIndex = 0;
-    const sharePreview = document.getElementById("sharePreview");
-    const copyShareBtn = document.getElementById("copyShareBtn");
+          formStatus.textContent = `A $${amount.toLocaleString()} Festivus pledge has been recorded in your name. OH YEAH!`;
+          formStatus.className = "form-status success";
+          pledgeForm.reset();
+          setTimeout(fetchPledgeTotal, 1200);
+        } catch (err) {
+          formStatus.textContent = "Something went wrong. Try again in a second.";
+          formStatus.className = "form-status error";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Pledge Festivus Support";
+        }
+      });
 
-    copyShareBtn.addEventListener("click", async () => {
-      const currentText = shareQuotes[quoteIndex];
-      try {
-        await navigator.clipboard.writeText(currentText);
-        copyShareBtn.textContent = "Copied! Click for Another Quote";
-      } catch {
-        copyShareBtn.textContent = "Next Festivus Quote";
-      }
-      quoteIndex = (quoteIndex + 1) % shareQuotes.length;
-      sharePreview.textContent = `“${shareQuotes[quoteIndex]}”`;
+      // 5. Group Chat Text Shuffler + Copy
+      const shareQuotes = [
+        "I find tinsel distracting. Instead of gifts this year, I pledged to the Macho Man statue in Downers Grove: poffofamilyfestivus.com",
+        "A Festivus donation has been made in your name to the Macho Monument Movement in Downers Grove: poffofamilyfestivus.com",
+        "Before Frank Costanza had an aluminum pole, Downers Grove had the Poffos. Happy Festivus: poffofamilyfestivus.com",
+        "Festivus isn’t over until Downers Grove gets a 7-foot bronze Randy Savage at Main Street Station: poffofamilyfestivus.com"
+      ];
+
+      let quoteIndex = 0;
+      const sharePreview = document.getElementById("sharePreview");
+      const copyShareBtn = document.getElementById("copyShareBtn");
+
+      copyShareBtn.addEventListener("click", async () => {
+        const currentText = shareQuotes[quoteIndex];
+        try {
+          await navigator.clipboard.writeText(currentText);
+          copyShareBtn.textContent = "Copied! Click for Another Quote";
+        } catch {
+          copyShareBtn.textContent = "Next Festivus Quote";
+        }
+        quoteIndex = (quoteIndex + 1) % shareQuotes.length;
+        sharePreview.textContent = `“${shareQuotes[quoteIndex]}”`;
+      });
     });
   </script>
 </body>
