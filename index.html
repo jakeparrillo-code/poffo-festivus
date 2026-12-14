@@ -67,7 +67,7 @@
 
     /* 1. Top Header (3-Line Mobile Subhead) */
     .header-sec {
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       position: relative;
       z-index: 2;
     }
@@ -90,17 +90,17 @@
 
     /* 2. Full Uncropped Polaroid + Wiggle + Tight Spacing */
     @keyframes polaroidWiggle {
-      0%   { transform: rotate(-1.4deg) scale(1); }
-      25%  { transform: rotate(1.6deg) scale(1.015); }
-      55%  { transform: rotate(-1.1deg) scale(1.01); }
-      80%  { transform: rotate(0.5deg) scale(1.005); }
+      0%   { transform: rotate(-1.2deg) scale(1); }
+      25%  { transform: rotate(1.5deg) scale(1.015); }
+      55%  { transform: rotate(-1deg) scale(1.01); }
+      80%  { transform: rotate(0.4deg) scale(1.005); }
       100% { transform: rotate(0deg) scale(1.01); }
     }
     .polaroid-wrap {
       width: 100%;
       max-width: 460px;
-      margin: -18px auto -22px;
-      transform: rotate(-1.4deg);
+      margin: 10px auto 12px;
+      transform: rotate(-1.2deg);
       transition: transform .25s ease;
       cursor: pointer;
       position: relative;
@@ -117,13 +117,14 @@
       width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 6px 14px rgba(36, 19, 8, 0.22));
+      border-radius: 3px;
+      box-shadow: 0 8px 18px rgba(36, 19, 8, 0.24);
     }
 
     /* Share Card Bar */
     .share-bar {
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       margin: 0 auto 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -650,16 +651,12 @@
       ctx.restore();
     }
 
-    // Draws the Polaroid card centered at (cx, cy) trimmed cleanly to the card frame
+    // Draws the tightly cropped Polaroid card directly onto the share canvas without clipping edges
     function drawPolaroidCard(ctx, cx, cy, targetW) {
       const img = document.getElementById("polaroidImg");
       if (img && img.complete && img.naturalWidth > 0) {
-        const sx = img.naturalWidth * 0.06;
-        const sy = img.naturalHeight * 0.11;
-        const sw = img.naturalWidth * 0.88;
-        const sh = img.naturalHeight * 0.78;
-        const targetH = targetW * (sh / sw);
-        ctx.drawImage(img, sx, sy, sw, sh, cx - targetW / 2, cy - targetH / 2, targetW, targetH);
+        const targetH = targetW * (img.naturalHeight / img.naturalWidth);
+        ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, cx - targetW / 2, cy - targetH / 2, targetW, targetH);
       }
     }
 
