@@ -6,25 +6,26 @@
   <title>Poffo Family Festivus | Macho Monument Movement</title>
   <meta name="description" content="Before Frank Costanza had an aluminum pole, the feats of strength and the airing of the grievances, Downers Grove had the Poffo Family." />
   <meta property="og:title" content="Poffo Family Festivus — Downers Grove, IL" />
-  <meta property="og:description" content="No tinsel. Just bronze civic pride in 60515 & 60516." />
+  <meta property="og:description" content="No tinsel. Just bronze civic pride in Downers Grove." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://poffofamilyfestivus.com/" />
 
   <style>
     :root {
-      --bg-dark: #10141c;
-      --bg-card: #18202c;
-      --bg-card-alt: #131923;
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f8fafc;
       --aluminum-light: #e2e8f0;
-      --aluminum-mid: #94a3b8;
+      --aluminum-mid: #64748b;
       --aluminum-dark: #475569;
-      --bronze: #d97706;
-      --bronze-bright: #f59e0b;
-      --bronze-glow: rgba(245, 158, 11, 0.25);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #283446;
-      --success: #10b981;
+      --bronze: #b45309;
+      --bronze-bright: #d97706;
+      --bronze-glow: rgba(217, 119, 6, 0.2);
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #059669;
     }
 
     * {
@@ -35,32 +36,16 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
-      background-image: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 65%);
+      background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.55;
       min-height: 100vh;
-      padding: 20px 16px 48px;
+      padding: 28px 16px 48px;
     }
 
     .container {
       max-width: 580px;
       margin: 0 auto;
-    }
-
-    /* Top Pill Badge */
-    .top-badge {
-      display: inline-block;
-      margin: 0 auto 18px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid var(--border);
-      color: var(--aluminum-light);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
 
     .center-wrap {
@@ -70,9 +55,9 @@
     /* Interactive Aluminum Pole Stage */
     .pole-stage {
       position: relative;
-      margin: 8px auto 22px;
+      margin: 0 auto 22px;
       padding: 24px 16px 18px;
-      background: var(--bg-card);
+      background: var(--bg-card-alt);
       border: 1px solid var(--border);
       border-radius: 16px;
       cursor: pointer;
@@ -89,8 +74,9 @@
     }
 
     .pole-stage.bronze-mode {
+      background: #fffbeb;
       border-color: var(--bronze-bright);
-      box-shadow: 0 0 28px var(--bronze-glow);
+      box-shadow: 0 0 24px var(--bronze-glow);
     }
 
     .pole-graphic {
@@ -106,7 +92,7 @@
       width: 14px;
       height: 8px;
       border-radius: 4px 4px 0 0;
-      background: linear-gradient(90deg, #94a3b8, #f8fafc, #64748b);
+      background: linear-gradient(90deg, #64748b, #f8fafc, #475569);
       transition: background 0.3s ease;
     }
 
@@ -115,13 +101,13 @@
       height: 144px;
       background: linear-gradient(
         90deg,
-        #64748b 0%,
+        #475569 0%,
         #cbd5e1 28%,
         #ffffff 50%,
         #94a3b8 75%,
-        #475569 100%
+        #334155 100%
       );
-      box-shadow: 0 0 12px rgba(226, 232, 240, 0.15);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
       transition: background 0.3s ease, box-shadow 0.3s ease;
     }
 
@@ -129,14 +115,14 @@
       width: 96px;
       height: 14px;
       border-radius: 4px 4px 2px 2px;
-      background: linear-gradient(180deg, #cbd5e1, #475569);
-      border-top: 1px solid #f8fafc;
+      background: linear-gradient(180deg, #94a3b8, #475569);
+      border-top: 1px solid #e2e8f0;
       transition: background 0.3s ease;
     }
 
     /* Bronze State for Pole */
     .pole-stage.bronze-mode .pole-finial {
-      background: linear-gradient(90deg, #92400e, #fbbf24, #78350f);
+      background: linear-gradient(90deg, #78350f, #f59e0b, #451a03);
     }
 
     .pole-stage.bronze-mode .pole-shaft {
@@ -148,11 +134,11 @@
         #b45309 75%,
         #451a03 100%
       );
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+      box-shadow: 0 2px 14px rgba(217, 119, 6, 0.3);
     }
 
     .pole-stage.bronze-mode .pole-base {
-      background: linear-gradient(180deg, #f59e0b, #78350f);
+      background: linear-gradient(180deg, #d97706, #78350f);
       border-top-color: #fde68a;
     }
 
@@ -160,12 +146,12 @@
       margin-top: 14px;
       font-size: 0.92rem;
       font-weight: 600;
-      color: var(--aluminum-light);
+      color: var(--text-body);
       min-height: 1.4em;
     }
 
     .pole-stage.bronze-mode .pole-caption {
-      color: var(--bronze-bright);
+      color: var(--bronze);
     }
 
     .tap-hint {
@@ -184,12 +170,12 @@
       letter-spacing: -0.02em;
       line-height: 1.12;
       margin-bottom: 12px;
-      color: #ffffff;
+      color: var(--text-main);
     }
 
     .subhead {
       font-size: 1.06rem;
-      color: var(--aluminum-light);
+      color: var(--text-body);
       max-width: 510px;
       margin: 0 auto 28px;
     }
@@ -201,6 +187,7 @@
       border-radius: 16px;
       padding: 24px 22px;
       margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     .section-kicker {
@@ -208,7 +195,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--bronze-bright);
+      color: var(--bronze);
       margin-bottom: 6px;
     }
 
@@ -217,11 +204,11 @@
       font-weight: 800;
       line-height: 1.25;
       margin-bottom: 12px;
-      color: #ffffff;
+      color: var(--text-main);
     }
 
     .lore-intro {
-      color: #cbd5e1;
+      color: var(--text-body);
       font-size: 0.98rem;
       margin-bottom: 18px;
     }
@@ -249,20 +236,20 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--aluminum-mid);
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
 
     .lore-headline {
       font-size: 1.05rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-main);
       margin-bottom: 6px;
     }
 
     .lore-body {
       font-size: 0.96rem;
-      color: #e2e8f0;
+      color: var(--text-body);
     }
 
     .lore-footer-row {
@@ -277,9 +264,9 @@
       flex: 1 1 auto;
       padding: 11px 16px;
       border-radius: 10px;
-      border: 1px solid var(--aluminum-mid);
-      background: rgba(226, 232, 240, 0.06);
-      color: #ffffff;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
@@ -287,7 +274,7 @@
     }
 
     .btn-lore:hover {
-      background: rgba(226, 232, 240, 0.14);
+      background: #f8fafc;
       border-color: var(--bronze-bright);
     }
 
@@ -322,7 +309,7 @@
     .thermo-raised {
       font-weight: 800;
       font-size: 1.05rem;
-      color: var(--bronze-bright);
+      color: var(--bronze);
     }
 
     .thermo-goal {
@@ -333,10 +320,9 @@
     .progress-track {
       width: 100%;
       height: 12px;
-      background: #0b0f17;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
     .progress-fill {
@@ -356,7 +342,7 @@
       display: block;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--aluminum-light);
+      color: var(--text-body);
       margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -366,9 +352,9 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0d121a;
-      color: #ffffff;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
       font-size: 1rem;
       transition: border-color 0.2s ease;
     }
@@ -403,7 +389,7 @@
       border: none;
       border-radius: 10px;
       background: linear-gradient(180deg, var(--bronze-bright), var(--bronze));
-      color: #0f172a;
+      color: #ffffff;
       font-size: 1rem;
       font-weight: 900;
       letter-spacing: 0.02em;
@@ -437,13 +423,13 @@
     }
 
     .form-status.error {
-      color: #f87171;
+      color: #dc2626;
     }
 
     /* Group Chat Share Box */
     .share-card {
       background: var(--bg-card-alt);
-      border: 1px dashed var(--aluminum-dark);
+      border: 1px dashed #cbd5e1;
       border-radius: 14px;
       padding: 18px;
       text-align: center;
@@ -452,7 +438,7 @@
 
     .share-preview {
       font-size: 0.92rem;
-      color: #cbd5e1;
+      color: var(--text-body);
       font-style: italic;
       margin-bottom: 12px;
     }
@@ -464,18 +450,18 @@
       gap: 8px;
       padding: 10px 16px;
       border-radius: 9px;
-      border: 1px solid var(--aluminum-mid);
-      background: transparent;
-      color: var(--aluminum-light);
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: var(--text-main);
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-secondary:hover {
-      background: rgba(226, 232, 240, 0.1);
-      color: #ffffff;
+      background: #f1f5f9;
+      border-color: var(--bronze-bright);
     }
 
     /* Footer */
@@ -488,13 +474,13 @@
     }
 
     footer a {
-      color: var(--aluminum-light);
+      color: var(--text-body);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
 
     footer a:hover {
-      color: var(--bronze-bright);
+      color: var(--bronze);
     }
 
     .footer-links {
@@ -510,8 +496,6 @@
   <main class="container">
     <!-- BLOCK 1: THE HOOK -->
     <div class="center-wrap">
-      <div class="top-badge">60515 + 60516 &bull; DGN Class of &rsquo;71 &amp; &rsquo;73</div>
-
       <div class="pole-stage" id="poleStage" role="button" tabindex="0" aria-label="Tap the Festivus pole">
         <div class="pole-graphic">
           <div class="pole-finial"></div>
@@ -676,7 +660,7 @@
         body: "Before wrestling as “The Genius,” Lanny Poffo walked the halls of Downers Grove North. On Poffo Family Festivus, holiday verses are written on frisbees instead of greeting cards."
       },
       {
-        tag: "Downers Grove Roots • 60515",
+        tag: "Downers Grove Roots",
         headline: "The Basement Gym Standard",
         body: "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting. Angelo Poffo filled his Downers Grove basement with iron plates for the exact same reason."
       },
@@ -706,7 +690,7 @@
         body: "Randy famously explained that the cream always rises to the top. Downers Grove raised the cream of the crop, and it is time our downtown train station reflected that."
       },
       {
-        tag: "The Human Fund • 60515 & 60516",
+        tag: "The Human Fund • Downers Grove",
         headline: "Bronze Over Tinsel",
         body: "Tinsel gets tangled and ends up in the vacuum by New Year’s Day. Cast bronze endures for centuries in Downtown Downers Grove."
       }
@@ -815,7 +799,7 @@
     // 5. Group Chat Text Shuffler + Copy
     const shareQuotes = [
       "I find tinsel distracting. Instead of gifts this year, I pledged to the Macho Man statue in Downers Grove: poffofamilyfestivus.com",
-      "A Festivus donation has been made in your name to the Macho Monument Movement in 60515: poffofamilyfestivus.com",
+      "A Festivus donation has been made in your name to the Macho Monument Movement in Downers Grove: poffofamilyfestivus.com",
       "Before Frank Costanza had an aluminum pole, Downers Grove had the Poffos. Happy Festivus: poffofamilyfestivus.com",
       "Festivus isn’t over until Downers Grove gets a 7-foot bronze Randy Savage at Main Street Station: poffofamilyfestivus.com"
     ];
