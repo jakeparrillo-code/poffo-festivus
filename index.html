@@ -65,9 +65,11 @@
       text-align: center;
     }
 
-    /* 1. Top Header & Responsive Retro Logo */
+    /* 1. Top Header & 3-Line Mobile Subhead */
     .header-sec {
-      margin-bottom: 6px;
+      margin-bottom: 0;
+      position: relative;
+      z-index: 2;
     }
     .logo-wrap {
       max-width: 390px;
@@ -79,13 +81,14 @@
       display: block;
     }
     .sub {
-      font-size: .96rem;
+      font-size: clamp(.82rem, 3.5vw, .96rem);
+      line-height: 1.45;
       color: var(--body);
       max-width: 470px;
       margin: 0 auto;
     }
 
-    /* 2. Full-Width Vintage Polaroid + Wiggle (Collapses transparent PNG padding without clipping) */
+    /* 2. Full-Width Vintage Polaroid + Wiggle (Snug under 3-line subhead) */
     @keyframes polaroidWiggle {
       0%   { transform: rotate(-1.4deg) scale(1); }
       25%  { transform: rotate(1.6deg) scale(1.015); }
@@ -95,7 +98,7 @@
     }
     .polaroid-wrap {
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
       margin: 0 auto;
       transform: rotate(-1.4deg);
       transition: transform .25s ease;
@@ -112,9 +115,9 @@
       overflow: visible;
     }
     .polaroid-display img {
-      width: 112%;
+      width: 114%;
       max-width: none;
-      margin: -13% -6% -14%;
+      margin: -19% -7% -15%;
       height: auto;
       display: block;
       filter: drop-shadow(0 8px 18px rgba(36, 19, 8, 0.24));
