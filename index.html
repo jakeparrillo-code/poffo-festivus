@@ -70,7 +70,7 @@
       margin: 0 auto;
     }
 
-    /* 2. Vintage Polaroid with Typewriter Caption */
+    /* 2. Vintage Polaroid with Single-Line Mobile Signature */
     .polaroid-wrap {
       margin: 0 auto 24px;
       max-width: 420px;
@@ -114,50 +114,56 @@
     .polaroid-cap .sig {
       display: inline-block;
       margin-top: 9px;
-      padding: 4px 12px;
+      padding: 5px 11px;
       background: var(--holly);
       color: #fffdf8;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: .98rem;
+      font-size: clamp(.76rem, 3.6vw, .98rem);
       font-weight: 900;
-      letter-spacing: .02em;
+      letter-spacing: .01em;
       border-radius: 4px;
       box-shadow: 0 2px 0 var(--wood-dark);
+      white-space: nowrap;
+      max-width: 100%;
     }
 
-    /* 3. Lore Section: Festivus Pole Side-Flanked Crest */
-    .lore-sec {
-      margin: 24px 0 22px;
-      padding-top: 22px;
-      border-top: 2px dashed var(--line);
-    }
-    .lore-crest {
+    /* Shared Barbell Pill Crest (Used for Lore & "We need your help") */
+    .barbell-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 7px 16px;
-      margin-bottom: 14px;
+      padding: 8px 16px;
       background: #fffdf8;
       border: 3px double var(--wood-dark);
       border-radius: 999px;
       box-shadow: 0 3px 0 rgba(44, 22, 8, .18);
       max-width: 100%;
     }
-    .lore-crest svg {
-      width: 34px;
-      height: 10px;
+    .barbell-pill svg {
+      width: 32px;
+      height: 18px;
       flex-shrink: 0;
     }
-    .lore-label {
+    .pill-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(.94rem, 3.8vw, 1.12rem);
+      font-size: clamp(.9rem, 3.7vw, 1.12rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: .06em;
       color: var(--burnt);
       white-space: nowrap;
       line-height: 1;
+    }
+
+    /* 3. Lore Section */
+    .lore-sec {
+      margin: 24px 0 22px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--line);
+    }
+    .lore-sec .barbell-pill {
+      margin-bottom: 14px;
     }
     .fact-box {
       background: var(--cream-alt);
@@ -187,20 +193,14 @@
     }
     .btn-fact:hover { background: var(--cream-alt); }
 
-    /* 4. Banner Below "What else happened?" */
-    .statue-banner {
-      margin: 22px 0 24px;
-      padding: 14px 18px;
-      background: linear-gradient(180deg, var(--wood-light), var(--wood-dark));
-      color: #fffdf8;
-      border: 2px solid var(--wood-dark);
-      border-radius: 10px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.22rem;
-      font-weight: 900;
-      letter-spacing: .02em;
-      line-height: 1.3;
-      box-shadow: 0 4px 10px rgba(36, 19, 8, .22), inset 0 0 0 1px rgba(217, 119, 6, .45);
+    /* 4. Banner Pill Below "What else happened?" */
+    .help-banner-wrap {
+      margin: 22px 0 20px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--line);
+    }
+    .help-banner-wrap .pill-title {
+      color: var(--holly);
     }
 
     /* 5. Pledge Form */
@@ -366,30 +366,30 @@
         </div>
         <figcaption class="polaroid-cap">
           May your grievances be short and your Feats of Strength undefeated.<br />
-          <span class="sig">&#10022; Happy Festivus from the Poffos. &#10022;</span>
+          <span class="sig">&#10022; Happy Festivus from the Poffos &#10022;</span>
         </figcaption>
       </div>
     </figure>
 
-    <!-- 3. LORE SECTION: POLE SIDE-FLANKED CREST -->
+    <!-- 3. LORE SECTION: BARBELL SIDE-FLANKED PILL -->
     <section class="lore-sec">
-      <div class="lore-crest">
-        <!-- Left Miniature Horizontal Aluminum Pole -->
-        <svg viewBox="0 0 38 12" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="0" y="1" width="4" height="10" rx="1.5" fill="#475569"/>
-          <rect x="4" y="3.5" width="31" height="5" fill="#94a3b8"/>
-          <rect x="4" y="4.5" width="31" height="1.5" fill="#ffffff"/>
-          <rect x="34" y="3" width="3" height="6" rx="1.5" fill="#64748b"/>
+      <div class="barbell-pill">
+        <svg viewBox="0 0 36 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
+          <rect x="6" y="2" width="4.5" height="16" rx="1.5" fill="#4d6b3c"/>
+          <rect x="10.5" y="8" width="15" height="4" fill="#2c1608"/>
+          <rect x="25.5" y="2" width="4.5" height="16" rx="1.5" fill="#4d6b3c"/>
+          <rect x="31" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
         </svg>
 
-        <h2 class="lore-label">Poffo Festivus Lore</h2>
+        <h2 class="pill-title">Poffo Festivus Lore</h2>
 
-        <!-- Right Miniature Horizontal Aluminum Pole -->
-        <svg viewBox="0 0 38 12" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="1" y="3" width="3" height="6" rx="1.5" fill="#64748b"/>
-          <rect x="3" y="3.5" width="31" height="5" fill="#94a3b8"/>
-          <rect x="3" y="4.5" width="31" height="1.5" fill="#ffffff"/>
-          <rect x="34" y="1" width="4" height="10" rx="1.5" fill="#475569"/>
+        <svg viewBox="0 0 36 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
+          <rect x="6" y="2" width="4.5" height="16" rx="1.5" fill="#4d6b3c"/>
+          <rect x="10.5" y="8" width="15" height="4" fill="#2c1608"/>
+          <rect x="25.5" y="2" width="4.5" height="16" rx="1.5" fill="#4d6b3c"/>
+          <rect x="31" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
         </svg>
       </div>
 
@@ -397,9 +397,27 @@
       <button type="button" class="btn-fact" id="factBtn">What else happened?</button>
     </section>
 
-    <!-- 4. BANNER -->
-    <div class="statue-banner">
-      We need your help.
+    <!-- 4. BANNER PILL: WE NEED YOUR HELP -->
+    <div class="help-banner-wrap">
+      <div class="barbell-pill">
+        <svg viewBox="0 0 36 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
+          <rect x="6" y="2" width="4.5" height="16" rx="1.5" fill="#4d6b3c"/>
+          <rect x="10.5" y="8" width="15" height="4" fill="#2c1608"/>
+          <rect x="25.5" y="2" width="4.5" height="16" rx="1.5" fill="#4d6b3c"/>
+          <rect x="31" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
+        </svg>
+
+        <div class="pill-title">We need your help</div>
+
+        <svg viewBox="0 0 36 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
+          <rect x="6" y="2" width="4.5" height="16" rx="1.5" fill="#4d6b3c"/>
+          <rect x="10.5" y="8" width="15" height="4" fill="#2c1608"/>
+          <rect x="25.5" y="2" width="4.5" height="16" rx="1.5" fill="#4d6b3c"/>
+          <rect x="31" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
+        </svg>
+      </div>
     </div>
 
     <!-- 5. PLEDGE FORM -->
