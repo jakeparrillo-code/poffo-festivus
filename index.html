@@ -3,134 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Poffo Family Festivus | Macho Monument Movement</title>
-  <meta name="description" content="Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois." />
+  <title>Poffo Family Festivus | Macho Monument Movement</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='29' y='10' width='6' height='42' rx='2' fill='%23cbd5e1'/%3E%3Crect x='16' y='50' width='32' height='5' rx='2.5' fill='%2394a3b8'/%3E%3C/svg%3E" />
   <style>
-    :root { --bg: #fff; --card: #fff; --alt: #f8fafc; --bronze: #b45309; --gold: #d97706; --ink: #0f172a; --body: #334155; --muted: #64748b; --line: #e2e8f0; }
+    :root { --bg: #fff; --alt: #f8fafc; --bronze: #b45309; --gold: #d97706; --ink: #0f172a; --body: #334155; --muted: #64748b; --line: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding: 28px 16px 48px; }
-    .wrap { max-width: 580px; margin: 0 auto; }
-    .center { text-align: center; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding: 32px 16px 48px; }
+    .wrap { max-width: 520px; margin: 0 auto; text-align: center; }
 
-    /* Hero Pole -> Bronze Statue Stage */
-    .pole-btn { display: block; width: 100%; margin: 0 auto 22px; padding: 24px 16px 20px; background: var(--alt); border: 1px solid var(--line); border-radius: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: .25s ease; }
-    .pole-btn:hover { border-color: #94a3b8; }
-    .pole-btn.bronze { background: #fffbeb; border-color: var(--gold); box-shadow: 0 0 28px rgba(217,119,6,.22); }
-    .pole-btn * { pointer-events: none; }
-    .stage { position: relative; height: 224px; display: flex; align-items: flex-end; justify-content: center; }
-
-    /* Pulse Ring on Aluminum Pole */
-    .pulse-ring { position: absolute; top: 56px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(100,116,139,.45); animation: pulse 2.2s infinite ease-out; }
-    .pole-btn.bronze .pulse-ring { display: none; }
-    @keyframes pulse {
-      0% { transform: scale(.75); opacity: .9; }
-      100% { transform: scale(2.1); opacity: 0; }
-    }
-
-    .pole { position: absolute; bottom: 10px; display: flex; flex-direction: column; align-items: center; transition: .3s ease; }
+    /* 1. Visual Swap: Aluminum Pole -> Bronze Statue */
+    .stage { position: relative; height: 220px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 14px; }
+    .pole { position: absolute; bottom: 8px; display: flex; flex-direction: column; align-items: center; transition: .3s ease; }
     .finial { width: 14px; height: 8px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg,#64748b,#f8fafc,#475569); }
-    .shaft { width: 12px; height: 158px; background: linear-gradient(90deg,#475569,#cbd5e1 30%,#fff 52%,#94a3b8 78%,#334155); box-shadow: 0 2px 8px rgba(15,23,42,.12); }
+    .shaft { width: 12px; height: 162px; background: linear-gradient(90deg,#475569,#cbd5e1 30%,#fff 52%,#94a3b8 78%,#334155); box-shadow: 0 2px 8px rgba(15,23,42,.12); }
     .base { width: 96px; height: 14px; border-radius: 4px; background: linear-gradient(180deg,#94a3b8,#475569); }
-    .statue { position: absolute; bottom: 10px; height: 206px; width: auto; opacity: 0; transform: scale(.92); transition: .35s cubic-bezier(.22,1,.36,1); filter: drop-shadow(0 6px 12px rgba(180,83,9,.28)); }
-    .pole-btn.bronze .pole { opacity: 0; transform: scale(.92); }
-    .pole-btn.bronze .statue { opacity: 1; transform: scale(1); }
+    .statue { position: absolute; bottom: 8px; height: 206px; width: auto; opacity: 0; transform: scale(.92); transition: .35s cubic-bezier(.22,1,.36,1); filter: drop-shadow(0 6px 12px rgba(180,83,9,.28)); }
+    .upgraded .pole { opacity: 0; transform: scale(.92); }
+    .upgraded .statue { opacity: 1; transform: scale(1); }
 
-    .cap { margin-top: 12px; font-size: .95rem; font-weight: 700; color: var(--body); max-width: 440px; margin-left: auto; margin-right: auto; }
-    .pole-btn.bronze .cap { color: var(--bronze); }
-    .pill-cue { display: inline-block; margin-top: 12px; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; transition: background .2s ease; }
-    .pole-btn.bronze .pill-cue { background: var(--bronze); }
+    .cap { font-size: .95rem; font-weight: 600; color: var(--body); min-height: 2.8em; max-width: 430px; margin: 0 auto 14px; }
+    .upgraded .cap { color: var(--bronze); }
+    .btn-swap { padding: 11px 22px; border-radius: 999px; border: none; background: var(--ink); color: #fff; font-size: .88rem; font-weight: 800; letter-spacing: .03em; cursor: pointer; transition: background .2s ease; }
+    .upgraded .btn-swap { background: var(--bronze); }
 
-    h1 { font-size: 2.15rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.12; margin-bottom: 12px; }
-    .sub { font-size: 1.06rem; color: var(--body); max-width: 510px; margin: 0 auto 28px; }
+    /* 2. Single Lore Line */
+    .lore-sec { margin: 36px 0; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    h1 { font-size: 2rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 8px; }
+    .sub { font-size: 1rem; color: var(--muted); margin-bottom: 20px; }
+    .fact-box { background: var(--alt); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; min-height: 92px; display: flex; align-items: center; justify-content: center; font-size: .98rem; color: var(--body); transition: opacity .15s ease; }
+    .fact-box.fade { opacity: .25; }
+    .btn-fact { padding: 9px 18px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: var(--ink); font-size: .86rem; font-weight: 700; cursor: pointer; }
+    .btn-fact:hover { border-color: var(--gold); background: var(--alt); }
 
-    /* Cards & Lore */
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
-    .kicker { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--bronze); margin-bottom: 6px; }
-    h2 { font-size: 1.4rem; font-weight: 800; line-height: 1.25; margin-bottom: 14px; }
-    .intro { color: var(--body); font-size: .98rem; margin-bottom: 18px; }
-    .lore-box { background: var(--alt); border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; padding: 16px; margin-bottom: 16px; min-height: 112px; transition: opacity .15s ease; }
-    .lore-box.fade { opacity: .25; }
-    .lore-tag { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
-    .lore-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
-    .lore-text { font-size: .96rem; color: var(--body); }
-    .lore-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .btn-ghost { flex: 1; padding: 11px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; color: var(--ink); font-size: .92rem; font-weight: 700; cursor: pointer; }
-    .btn-ghost:hover { background: var(--alt); border-color: var(--gold); }
-    .count { font-size: .78rem; font-weight: 700; color: var(--muted); }
-
-    /* Thermometer & Form */
-    .thermo { background: var(--alt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 16px 0 20px; }
+    /* 3. Pledge Form */
+    .pledge-sec { text-align: left; }
+    .pledge-sec h2 { font-size: 1.4rem; font-weight: 900; text-align: center; margin-bottom: 6px; }
+    .pledge-sub { font-size: .94rem; color: var(--muted); text-align: center; margin-bottom: 18px; }
+    .thermo { background: var(--alt); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
     .thermo-top { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: .88rem; }
-    .raised { font-weight: 800; font-size: 1.05rem; color: var(--bronze); }
+    .raised { font-weight: 800; color: var(--bronze); }
     .goal { color: var(--muted); font-weight: 600; }
-    .track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
     .fill { height: 100%; width: 0%; background: linear-gradient(90deg,var(--bronze),var(--gold)); transition: width .8s ease; }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: .82rem; font-weight: 700; color: var(--body); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .04em; }
-    input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 1rem; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: .78rem; font-weight: 700; color: var(--body); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+    input { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 1rem; }
     input:focus { outline: none; border-color: var(--gold); }
     .amt-wrap { position: relative; }
-    .prefix { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
-    .amt-wrap input { padding-left: 28px; }
-    .btn-main { width: 100%; padding: 14px 18px; border: none; border-radius: 10px; background: linear-gradient(180deg,var(--gold),var(--bronze)); color: #fff; font-size: 1rem; font-weight: 900; cursor: pointer; }
+    .prefix { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+    .amt-wrap input { padding-left: 26px; }
+    .btn-main { width: 100%; padding: 14px; margin-top: 4px; border: none; border-radius: 10px; background: linear-gradient(180deg,var(--gold),var(--bronze)); color: #fff; font-size: 1rem; font-weight: 900; cursor: pointer; }
     .btn-main:disabled { opacity: .65; cursor: not-allowed; }
-    .err { margin-top: 10px; font-size: .9rem; font-weight: 600; color: #dc2626; text-align: center; }
+    .msg { margin-top: 12px; font-size: .92rem; font-weight: 700; text-align: center; min-height: 1.3em; }
+    .ok { color: #059669; }
+    .err { color: #dc2626; }
 
-    /* Screenshot-Ready Human Fund Certificate */
-    .cert { display: none; margin-top: 20px; padding: 22px 18px; background: #fffbeb; border: 2px solid var(--bronze); border-radius: 14px; text-align: center; box-shadow: 0 6px 20px rgba(180,83,9,.12); }
-    .cert.show { display: block; animation: pop .3s ease-out; }
-    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .cert-seal { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--bronze); color: #fff; font-size: .68rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 10px; }
-    .cert-title { font-size: 1.2rem; font-weight: 900; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
-    .cert-name { font-size: 1.35rem; font-weight: 900; color: var(--bronze); margin: 6px 0; text-decoration: underline; text-decoration-color: rgba(180,83,9,.35); text-underline-offset: 4px; }
-    .cert-body { font-size: .92rem; color: var(--body); max-width: 420px; margin: 0 auto 12px; }
-    .cert-meta { font-size: .74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; border-top: 1px dashed rgba(180,83,9,.35); padding-top: 10px; }
-
-    /* Share & Footer */
-    .share { background: var(--alt); border: 1px dashed #cbd5e1; border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 28px; }
-    .share-q { font-size: .92rem; color: var(--body); font-style: italic; margin-bottom: 12px; }
-    footer { text-align: center; font-size: .86rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+    /* Footer */
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .84rem; color: var(--muted); }
     footer a { color: var(--body); margin: 0 8px; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <!-- HERO: POLE -> DOWNERS GROVE BRONZE STATUE -->
-    <div class="center">
-      <button type="button" class="pole-btn" id="poleBtn" aria-pressed="false">
-        <div class="stage">
-          <div class="pulse-ring"></div>
-          <div class="pole"><div class="finial"></div><div class="shaft"></div><div class="base"></div></div>
-          <img class="statue" src="macho-bronze.png" alt="Bronze Macho Man Statue" />
-        </div>
-        <div class="cap" id="cap">An unadorned aluminum pole. High strength-to-weight ratio.</div>
-        <span class="pill-cue" id="hint">Tap Pole to Reveal Downers Grove&rsquo;s Bronze Statue</span>
-      </button>
-      <h1>A Poffo Family Festivus</h1>
-      <p class="sub">Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.</p>
-    </div>
-
-    <!-- ROTATING LORE -->
-    <section class="card">
-      <div class="kicker">Downers Grove Roots</div>
-      <h2>Poffo Family Festivus Lore</h2>
-      <div class="lore-box" id="loreBox">
-        <div class="lore-tag" id="loreTag"></div>
-        <div class="lore-title" id="loreTitle"></div>
-        <div class="lore-text" id="loreText"></div>
+    <!-- 1. VISUAL SWAP -->
+    <section id="hero">
+      <div class="stage">
+        <div class="pole"><div class="finial"></div><div class="shaft"></div><div class="base"></div></div>
+        <img class="statue" src="macho-bronze.png" alt="Bronze Macho Man Statue" />
       </div>
-      <div class="lore-bar">
-        <button type="button" class="btn-ghost" id="loreBtn">Show more lore</button>
-        <span class="count" id="loreCount"></span>
-      </div>
+      <p class="cap" id="cap">An unadorned aluminum pole. High strength-to-weight ratio.</p>
+      <button type="button" class="btn-swap" id="swapBtn">Upgrade to Bronze</button>
     </section>
 
-    <!-- HUMAN FUND PLEDGE + CERTIFICATE -->
-    <section class="card">
-      <div class="kicker">The Human Fund, Downers Grove Edition</div>
+    <!-- 2. SINGLE LORE LINE -->
+    <section class="lore-sec">
+      <h1>Poffo Family Festivus</h1>
+      <p class="sub">Before Frank Costanza had an aluminum pole, Downers Grove had Angelo, Randy, and Lanny.</p>
+      <div class="fact-box" id="factBox"></div>
+      <button type="button" class="btn-fact" id="factBtn">Next Fact</button>
+    </section>
+
+    <!-- 3. PLEDGE FORM -->
+    <section class="pledge-sec">
       <h2>A Donation Has Been Made in Your Name.</h2>
-      <p class="intro">Skip the gift cards nobody asked for. Pledge your Festivus support toward bringing a 7-foot cast-bronze Randy Savage statue to Downtown Downers Grove in 2027.</p>
+      <p class="pledge-sub">Help bring a 7-foot bronze Randy Savage statue to Downtown Downers Grove in 2027.</p>
       <div class="thermo">
         <div class="thermo-top"><span class="raised" id="raised">$0 pledged</span><span class="goal">Goal: $50,000.00</span></div>
         <div class="track"><div class="fill" id="fill"></div></div>
@@ -140,24 +96,9 @@
         <div class="field"><label for="email">Email Address</label><input id="email" type="email" required /></div>
         <div class="field"><label for="amt">Festivus Pledge Amount</label><div class="amt-wrap"><span class="prefix">$</span><input id="amt" type="number" min="1" step="any" required /></div></div>
         <button type="submit" class="btn-main" id="sub">Pledge Festivus Support</button>
-        <div class="err" id="errMsg"></div>
+        <div class="msg" id="msg"></div>
       </form>
-
-      <!-- SCREENSHOT-READY CERTIFICATE -->
-      <div class="cert" id="certBox" aria-live="polite">
-        <div class="cert-seal">Official Festivus Human Fund Certificate</div>
-        <div class="cert-title">A Donation Has Been Made in Your Name</div>
-        <div class="cert-name" id="certName"></div>
-        <p class="cert-body" id="certBody"></p>
-        <div class="cert-meta" id="certMeta">Screenshot &amp; text to your Festivus recipient &bull; Main Street Station 2027</div>
-      </div>
     </section>
-
-    <!-- GROUP CHAT COPY -->
-    <div class="share">
-      <p class="share-q" id="shareQ"></p>
-      <button type="button" class="btn-ghost" id="copyBtn">Copy Festivus Text for Group Chat</button>
-    </div>
 
     <footer>
       <p>A Festivus project from the <strong>Macho Monument Movement</strong><br />in Downers Grove, IL.</p>
@@ -169,52 +110,50 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsf7BZYBWoM6as5p8yqTAcpg6CFnVeBSRLZInAY2ikSxvj-Yma7GHU5_ahzEdH4y4/exec";
     const GOAL = 50000;
 
-    // 1. Pole -> Downers Grove Bronze Statue toggle
-    const poleBtn = document.getElementById("poleBtn");
+    // 1. Aluminum Pole -> Bronze Statue Swap
+    const hero = document.getElementById("hero");
     const cap = document.getElementById("cap");
-    const hint = document.getElementById("hint");
+    const swapBtn = document.getElementById("swapBtn");
     const audio = new Audio("oh-yeah.mp3");
-    let bronze = false;
-    poleBtn.onclick = () => {
-      bronze = !bronze;
-      poleBtn.classList.toggle("bronze", bronze);
-      poleBtn.setAttribute("aria-pressed", bronze);
-      cap.textContent = bronze
-        ? "I find tinsel distracting. Downers Grove is building a 7-foot bronze Macho Man statue at Main Street Station in 2027. OH YEAH!"
+    let upgraded = false;
+
+    swapBtn.onclick = () => {
+      upgraded = !upgraded;
+      hero.classList.toggle("upgraded", upgraded);
+      cap.textContent = upgraded
+        ? "I find tinsel distracting. Downers Grove is building a 7-foot bronze Randy Savage at Main Street Station in 2027."
         : "An unadorned aluminum pole. High strength-to-weight ratio.";
-      hint.textContent = bronze
-        ? "Tap Again for Aluminum Pole"
-        : "Tap Pole to Reveal Downers Grove’s Bronze Statue";
-      if (bronze) { audio.currentTime = 0; audio.play().catch(() => {}); }
+      swapBtn.textContent = upgraded ? "Back to Aluminum" : "Upgrade to Bronze";
+      if (upgraded) { audio.currentTime = 0; audio.play().catch(() => {}); }
     };
 
-    // 2. Lore shuffler
-    const lore = [
-      ["Angelo Poffo • Feats of Strength", "6,033 Consecutive Sit-Ups", "Family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups over four hours in 1945. In Downers Grove, Feats of Strength was just a regular Tuesday."],
-      ["Randy Poffo • DGN Class of ’71", "The Original Airing of Grievances", "Before cutting promos with Mean Gene Okerlund, Downers Grove North catcher Randy Poffo could turn any minor inconvenience into a masterclass in righteous indignation."],
-      ["Lanny Poffo • DGN Class of ’73", "Festivus Poetry on a Frisbee", "Before wrestling as “The Genius,” Lanny Poffo walked the halls of Downers Grove North. On Poffo Family Festivus, holiday verses are written on frisbees instead of greeting cards."],
-      ["Downers Grove Roots", "The Basement Gym Standard", "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting. Angelo Poffo filled his Downers Grove basement with iron plates for the same reason."],
-      ["Feats of Strength • The Pinfall Rule", "Nobody Pinned Angelo", "Festivus doesn’t end until the head of household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January."],
-      ["Randy & Lanny • Brothers in Arms", "From DGN Athletics to ICW", "Both Randy and Lanny sharpened their competitive edge playing high school sports in Downers Grove before helping build International Championship Wrestling with their dad."],
-      ["Festivus Miracles • Main Street Station", "2027 Bronze Destiny", "A Festivus miracle doesn’t require a flashing red light. It only requires a 7-foot cast-bronze Randy Savage at the Main Street Train Station in 2027."],
-      ["Angelo Poffo • The Masked Miser", "Zero Fluff, Maximum Grit", "Angelo wrestled well into his fifties under a mask as The Miser, proving that thrift, toughness, and zero-frills Festivus discipline run deep in the Poffo bloodline."],
-      ["Randy Poffo • Cream of the Crop", "Unjustifiably in a Position", "Randy famously explained that the cream always rises to the top. Downers Grove raised the cream of the crop, and it is time our downtown train station reflected that."],
-      ["The Human Fund • Downers Grove", "Bronze Over Tinsel", "Tinsel ends up in the vacuum by New Year’s Day. Cast bronze endures in Downtown Downers Grove."]
+    // 2. Rotating Single-Sentence Poffo Facts
+    const facts = [
+      "Family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups in 1945, turning Feats of Strength into a regular Tuesday in Downers Grove.",
+      "Before cutting promos with Mean Gene Okerlund, Downers Grove North catcher Randy Poffo (Class of ’71) could turn any minor grievance into a 90-second masterclass.",
+      "Lanny Poffo (DGN Class of ’73) wrestled as “The Genius” and wrote original holiday verse on frisbees instead of wasting money on tinsel.",
+      "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting; Angelo Poffo filled his Downers Grove basement with iron plates for the exact same reason.",
+      "Festivus rules state the holiday cannot end until the head of household is pinned—in the Poffo house, nobody pinned Angelo.",
+      "Both Randy and Lanny sharpened their competitive edge playing high school sports in Downers Grove before building International Championship Wrestling with their dad.",
+      "Angelo Poffo wrestled into his fifties under a mask as The Miser, proving thrift and zero-fluff Festivus discipline run deep in the family.",
+      "A Festivus miracle in Downers Grove doesn’t require a flashing red light—just 7 feet of cast-bronze Randy Savage outside Main Street Station in 2027.",
+      "Randy famously explained that the cream always rises to the top, and Downers Grove raised the cream of the crop.",
+      "Tinsel gets tangled and ends up in the vacuum by January 1; cast bronze endures for centuries in Downtown Downers Grove."
     ];
-    let li = 0;
-    const loreBox = document.getElementById("loreBox"), loreTag = document.getElementById("loreTag"), loreTitle = document.getElementById("loreTitle"), loreText = document.getElementById("loreText"), loreCount = document.getElementById("loreCount");
-    function renderLore() {
-      loreTag.textContent = lore[li][0]; loreTitle.textContent = lore[li][1]; loreText.textContent = lore[li][2]; loreCount.textContent = `${li + 1} of ${lore.length}`;
-    }
-    renderLore();
-    document.getElementById("loreBtn").onclick = () => {
-      loreBox.classList.add("fade");
-      setTimeout(() => { li = (li + 1) % lore.length; renderLore(); loreBox.classList.remove("fade"); }, 140);
+    let fi = 0;
+    const factBox = document.getElementById("factBox");
+    factBox.textContent = facts[0];
+    document.getElementById("factBtn").onclick = () => {
+      factBox.classList.add("fade");
+      setTimeout(() => {
+        fi = (fi + 1) % facts.length;
+        factBox.textContent = facts[fi];
+        factBox.classList.remove("fade");
+      }, 140);
     };
 
-    // 3. Live Thermometer + Pledge + Certificate
-    const raisedEl = document.getElementById("raised"), fillEl = document.getElementById("fill"), errEl = document.getElementById("errMsg"), subBtn = document.getElementById("sub");
-    const certBox = document.getElementById("certBox"), certName = document.getElementById("certName"), certBody = document.getElementById("certBody");
+    // 3. Thermometer & Pledge Form
+    const raisedEl = document.getElementById("raised"), fillEl = document.getElementById("fill"), msgEl = document.getElementById("msg"), subBtn = document.getElementById("sub");
     let currentTotal = 0;
 
     function setThermo(total) {
@@ -225,10 +164,8 @@
 
     async function loadTotal() {
       try {
-        const res = await fetch(SCRIPT_URL);
-        const d = await res.json();
-        const val = d.total ?? d.totalPledged ?? d.sum ?? 0;
-        setThermo(val);
+        const d = await (await fetch(SCRIPT_URL)).json();
+        setThermo(d.total ?? d.totalPledged ?? d.sum ?? 0);
       } catch {}
     }
     loadTotal();
@@ -241,54 +178,28 @@
       if (!name || !email || !(amount > 0)) return;
 
       subBtn.disabled = true;
-      subBtn.textContent = "Logging Festivus Pledge...";
-      errEl.textContent = "";
+      subBtn.textContent = "Recording Pledge...";
+      msgEl.textContent = "";
 
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name,
-            email,
-            yes: "Yes",
-            amount,
-            source: "poffofamilyfestivus.com"
-          })
+          body: JSON.stringify({ name, email, yes: "Yes", amount, source: "poffofamilyfestivus.com" })
         });
-
-        // Optimistically update thermometer & show screenshot-ready certificate
         setThermo(currentTotal + amount);
-        certName.textContent = name;
-        certBody.innerHTML = `A Festivus pledge of <strong>$${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> has been recorded to the <strong>Macho Monument Movement</strong> to bring the bronze Randy Savage statue to Downers Grove, IL.`;
-        certBox.classList.add("show");
-        certBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
+        msgEl.textContent = `A $${amount.toLocaleString()} Festivus donation has been made in ${name}’s name. OH YEAH!`;
+        msgEl.className = "msg ok";
         e.target.reset();
         setTimeout(loadTotal, 1500);
       } catch {
-        errEl.textContent = "Something went wrong. Please try again.";
+        msgEl.textContent = "Something went wrong. Try again in a second.";
+        msgEl.className = "msg err";
       } finally {
         subBtn.disabled = false;
         subBtn.textContent = "Pledge Festivus Support";
       }
-    };
-
-    // 4. Group chat quote copier
-    const quotes = [
-      "I find tinsel distracting. Instead of gifts this year, I pledged to the Macho Man statue in Downers Grove: poffofamilyfestivus.com",
-      "A Festivus donation has been made in your name to the Macho Monument Movement in Downers Grove: poffofamilyfestivus.com",
-      "Before Frank Costanza had an aluminum pole, Downers Grove had the Poffos. Happy Festivus: poffofamilyfestivus.com",
-      "Festivus isn’t over until Downers Grove gets a 7-foot bronze Randy Savage at Main Street Station: poffofamilyfestivus.com"
-    ];
-    let qi = 0;
-    const shareQ = document.getElementById("shareQ"), copyBtn = document.getElementById("copyBtn");
-    shareQ.textContent = `“${quotes[0]}”`;
-    copyBtn.onclick = async () => {
-      try { await navigator.clipboard.writeText(quotes[qi]); copyBtn.textContent = "Copied! Click for Another Quote"; } catch {}
-      qi = (qi + 1) % quotes.length;
-      shareQ.textContent = `“${quotes[qi]}”`;
     };
   </script>
 </body>
