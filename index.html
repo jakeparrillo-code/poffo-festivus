@@ -26,7 +26,6 @@
       color: var(--ink);
       line-height: 1.55;
       padding: 28px 14px 48px;
-      /* 1970s Basement Faux Wood Paneling */
       background-color: var(--wood-mid);
       background-image:
         repeating-linear-gradient(
@@ -52,7 +51,7 @@
     /* 1. Visual Swap: Aluminum Pole -> Bronze Statue */
     .stage {
       position: relative;
-      height: 224px;
+      height: 230px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -60,14 +59,38 @@
       background: radial-gradient(circle at bottom, #ead9b7 0%, var(--cream) 72%);
       border-radius: 12px;
       border: 1px solid var(--line);
+      cursor: pointer;
+      overflow: hidden;
     }
-    .pole { position: absolute; bottom: 10px; display: flex; flex-direction: column; align-items: center; transition: .3s ease; }
-    .finial { width: 14px; height: 8px; border-radius: 4px 4px 0 0; background: linear-gradient(90deg,#64748b,#f8fafc,#475569); }
-    .shaft { width: 12px; height: 162px; background: linear-gradient(90deg,#475569,#cbd5e1 30%,#fff 52%,#94a3b8 78%,#334155); box-shadow: 0 3px 10px rgba(36,19,8,.22); }
-    .base { width: 96px; height: 14px; border-radius: 4px; background: linear-gradient(180deg,#94a3b8,#475569); }
-    .statue { position: absolute; bottom: 10px; height: 206px; width: auto; opacity: 0; transform: scale(.92); transition: .35s cubic-bezier(.22,1,.36,1); filter: drop-shadow(0 8px 14px rgba(36,19,8,.35)); }
-    .upgraded .pole { opacity: 0; transform: scale(.92); }
-    .upgraded .statue { opacity: 1; transform: scale(1); }
+    .pole-svg,
+    .statue-svg {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transition: opacity .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+    .pole-svg {
+      width: 120px;
+      height: 195px;
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    .statue-svg {
+      width: 170px;
+      height: 212px;
+      opacity: 0;
+      transform: translateX(-50%) scale(.9);
+      filter: drop-shadow(0 8px 12px rgba(36, 19, 8, .3));
+    }
+    .upgraded .pole-svg {
+      opacity: 0;
+      transform: translateX(-50%) scale(.9);
+    }
+    .upgraded .statue-svg {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
 
     .cap { font-size: .96rem; font-weight: 700; color: var(--body); min-height: 3.4em; max-width: 440px; margin: 0 auto 14px; }
     .upgraded .cap { color: var(--burnt); }
@@ -184,9 +207,68 @@
   <main class="panel-card">
     <!-- 1. VISUAL SWAP -->
     <section id="hero">
-      <div class="stage">
-        <div class="pole"><div class="finial"></div><div class="shaft"></div><div class="base"></div></div>
-        <img class="statue" src="macho-bronze.png" alt="Bronze Macho Man Statue" />
+      <div class="stage" id="stage" title="Click to toggle pole and bronze statue">
+        <!-- Aluminum Festivus Pole -->
+        <svg class="pole-svg" viewBox="0 0 120 195" xmlns="http://www.w3.org/2000/svg" aria-label="Unadorned Aluminum Festivus Pole">
+          <defs>
+            <linearGradient id="alumShaft" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#475569"/>
+              <stop offset="30%" stop-color="#cbd5e1"/>
+              <stop offset="52%" stop-color="#ffffff"/>
+              <stop offset="78%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="alumBase" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+          </defs>
+          <rect x="53" y="10" width="14" height="8" rx="4" fill="url(#alumShaft)"/>
+          <rect x="54" y="18" width="12" height="162" fill="url(#alumShaft)"/>
+          <rect x="12" y="180" width="96" height="14" rx="4" fill="url(#alumBase)"/>
+        </svg>
+
+        <!-- Cast-Bronze Macho Man Statue (RFP Pose) -->
+        <svg class="statue-svg" viewBox="0 0 170 212" xmlns="http://www.w3.org/2000/svg" aria-label="Cast-Bronze Randy Savage Statue">
+          <defs>
+            <linearGradient id="bronzeBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c48a3f"/>
+              <stop offset="45%" stop-color="#7c5222"/>
+              <stop offset="100%" stop-color="#3e2710"/>
+            </linearGradient>
+            <linearGradient id="bronzeHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5c3a16"/>
+              <stop offset="50%" stop-color="#d8a258"/>
+              <stop offset="100%" stop-color="#4a2e11"/>
+            </linearGradient>
+            <linearGradient id="bronzePlinth" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#9e6b2b"/>
+              <stop offset="100%" stop-color="#4a2e11"/>
+            </linearGradient>
+          </defs>
+          <!-- Raised pointing right arm -->
+          <path d="M62 12 L65 12 L67 24 L69 52 L60 55 L58 24 Z" fill="url(#bronzeHighlight)"/>
+          <circle cx="63.5" cy="11" r="2.2" fill="#d8a258"/>
+          <!-- Flowing open robe / cape -->
+          <path d="M58 52 C38 56, 30 74, 38 86 C45 92, 54 84, 62 84 L48 166 L118 176 L104 72 C108 62, 98 52, 86 52 Z" fill="url(#bronzeBody)"/>
+          <!-- Head, beard & flowing hair -->
+          <path d="M72 44 C72 34, 90 34, 91 45 C92 52, 88 58, 82 58 C75 58, 72 52, 72 44 Z" fill="url(#bronzeHighlight)"/>
+          <path d="M71 41 C66 46, 65 54, 69 58 C73 56, 74 50, 74 44 Z" fill="#3e2710"/>
+          <!-- Torso & left flexed arm -->
+          <path d="M66 56 L92 58 L95 94 L68 94 Z" fill="url(#bronzeHighlight)"/>
+          <path d="M92 60 L108 82 L98 94 L88 86" fill="url(#bronzeBody)" stroke="#3e2710" stroke-width="1.5"/>
+          <!-- Trunks -->
+          <path d="M68 94 L95 94 L93 110 L69 110 Z" fill="#5c3a16"/>
+          <!-- Dynamic stance legs & boots -->
+          <path d="M69 110 L81 110 L74 146 L67 184 L55 184 L62 144 Z" fill="url(#bronzeHighlight)"/>
+          <path d="M82 110 L94 110 L106 142 L102 174 L90 174 L92 145 Z" fill="url(#bronzeBody)"/>
+          <!-- Boots -->
+          <path d="M53 184 L74 184 L75 190 L51 190 Z" fill="#3e2710"/>
+          <path d="M88 174 L109 174 L110 180 L87 180 Z" fill="#3e2710"/>
+          <!-- Bronze base slab & pedestal -->
+          <polygon points="24,190 146,190 154,198 16,198" fill="url(#bronzePlinth)"/>
+          <rect x="20" y="198" width="130" height="12" rx="2" fill="#3e2710"/>
+        </svg>
       </div>
       <div class="cap" id="cap">An unadorned aluminum pole. High strength-to-weight ratio.</div>
       <button type="button" class="btn-swap" id="swapBtn">Upgrade to Bronze</button>
@@ -230,12 +312,13 @@
 
     // 1. Aluminum Pole -> Bronze Statue Swap
     const hero = document.getElementById("hero");
+    const stage = document.getElementById("stage");
     const cap = document.getElementById("cap");
     const swapBtn = document.getElementById("swapBtn");
     const audio = new Audio("oh-yeah.mp3");
     let upgraded = false;
 
-    swapBtn.onclick = () => {
+    function toggleStatue() {
       upgraded = !upgraded;
       hero.classList.toggle("upgraded", upgraded);
       if (upgraded) {
@@ -247,9 +330,12 @@
         cap.textContent = "An unadorned aluminum pole. High strength-to-weight ratio.";
         swapBtn.textContent = "Upgrade to Bronze";
       }
-    };
+    }
 
-    // 2. Rotating Single-Sentence Poffo Facts
+    swapBtn.addEventListener("click", toggleStatue);
+    stage.addEventListener("click", toggleStatue);
+
+    // 2. Rotating Single-Sentence Poffo Facts (4 items)
     const facts = [
       "Festivus doesn’t end until the head of household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January.",
       "Family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups in 1945, turning Feats of Strength into a regular Tuesday in Downers Grove.",
@@ -259,14 +345,14 @@
     let fi = 0;
     const factBox = document.getElementById("factBox");
     factBox.textContent = facts[0];
-    document.getElementById("factBtn").onclick = () => {
+    document.getElementById("factBtn").addEventListener("click", () => {
       factBox.classList.add("fade");
       setTimeout(() => {
         fi = (fi + 1) % facts.length;
         factBox.textContent = facts[fi];
         factBox.classList.remove("fade");
       }, 140);
-    };
+    });
 
     // 3. Thermometer & Pledge Form
     const raisedEl = document.getElementById("raised"), fillEl = document.getElementById("fill"), msgEl = document.getElementById("msg"), subBtn = document.getElementById("sub");
@@ -286,7 +372,7 @@
     }
     loadTotal();
 
-    document.getElementById("form").onsubmit = async (e) => {
+    document.getElementById("form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim();
@@ -316,7 +402,7 @@
         subBtn.disabled = false;
         subBtn.textContent = "Pledge Festivus Support";
       }
-    };
+    });
   </script>
 </body>
 </html>
