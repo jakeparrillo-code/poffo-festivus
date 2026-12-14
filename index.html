@@ -25,7 +25,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       line-height: 1.55;
-      padding: 28px 14px 48px;
+      padding: 26px 14px 48px;
       background-color: var(--wood-mid);
       background-image:
         repeating-linear-gradient(
@@ -48,10 +48,71 @@
       text-align: center;
     }
 
-    /* 1. Visual Swap: Aluminum Pole -> Bronze Statue */
+    /* 1. Top Header */
+    .header-sec {
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -.01em;
+      line-height: 1.12;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .sub {
+      font-size: .98rem;
+      color: var(--body);
+      max-width: 470px;
+      margin: 0 auto;
+    }
+
+    /* 2. Vintage Polaroid (Crops out bottom-left IG icon cleanly) */
+    .polaroid-wrap {
+      margin: 0 auto 24px;
+      max-width: 420px;
+    }
+    .polaroid {
+      background: #fffdf9;
+      padding: 12px 12px 16px;
+      border: 1px solid #d8c8aa;
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(36, 19, 8, .22), 0 2px 4px rgba(36, 19, 8, .12);
+      transform: rotate(-1.1deg);
+      transition: transform .25s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg);
+    }
+    .photo-crop {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid #cfc0a3;
+      background: #2b2118;
+    }
+    .photo-crop img {
+      width: 100%;
+      height: 116%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+      filter: sepia(.14) contrast(1.06);
+    }
+    .polaroid-cap {
+      margin-top: 11px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--body);
+      letter-spacing: .01em;
+    }
+
+    /* 3. Visual Swap: Aluminum Pole -> Bronze Statue */
     .stage {
       position: relative;
-      height: 230px;
+      height: 224px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -72,13 +133,13 @@
     }
     .pole-svg {
       width: 120px;
-      height: 195px;
+      height: 192px;
       opacity: 1;
       transform: translateX(-50%) scale(1);
     }
     .statue-svg {
       width: 170px;
-      height: 212px;
+      height: 208px;
       opacity: 0;
       transform: translateX(-50%) scale(.9);
       filter: drop-shadow(0 8px 12px rgba(36, 19, 8, .3));
@@ -112,19 +173,9 @@
     .btn-swap:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-dark); }
     .upgraded .btn-swap { background: var(--wood-mid); }
 
-    /* 2. Lore Section */
-    .lore-sec { margin: 30px 0; padding: 26px 0; border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); }
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.15rem;
-      font-weight: 900;
-      letter-spacing: -.01em;
-      line-height: 1.12;
-      margin-bottom: 10px;
-      color: var(--ink);
-    }
-    .sub { font-size: .98rem; color: var(--body); margin-bottom: 20px; }
-    .lore-label { font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; color: var(--burnt); margin-bottom: 8px; }
+    /* 4. Lore Section */
+    .lore-sec { margin: 28px 0; padding: 24px 0; border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); }
+    .lore-label { font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; color: var(--burnt); margin-bottom: 10px; }
     .fact-box {
       background: var(--cream-alt);
       border: 2px solid var(--line);
@@ -153,7 +204,7 @@
     }
     .btn-fact:hover { background: var(--cream-alt); }
 
-    /* 3. Pledge Form */
+    /* 5. Pledge Form */
     .pledge-sec { text-align: left; }
     .pledge-sec h2 {
       font-family: Georgia, "Times New Roman", serif;
@@ -205,7 +256,23 @@
 </head>
 <body>
   <main class="panel-card">
-    <!-- 1. VISUAL SWAP -->
+    <!-- 1. TOP HEADER -->
+    <header class="header-sec">
+      <h1>Poffo Family Festivus</h1>
+      <p class="sub">Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.</p>
+    </header>
+
+    <!-- 2. VINTAGE POLAROID -->
+    <figure class="polaroid-wrap">
+      <div class="polaroid">
+        <div class="photo-crop">
+          <img src="macho-festivus.jpg" alt="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
+        </div>
+        <figcaption class="polaroid-cap">Feats of Strength &bull; Angelo &amp; Randy Poffo, Downers Grove, IL</figcaption>
+      </div>
+    </figure>
+
+    <!-- 3. VISUAL SWAP -->
     <section id="hero">
       <div class="stage" id="stage" title="Click to toggle pole and bronze statue">
         <!-- Aluminum Festivus Pole -->
@@ -228,7 +295,7 @@
           <rect x="12" y="180" width="96" height="14" rx="4" fill="url(#alumBase)"/>
         </svg>
 
-        <!-- Cast-Bronze Macho Man Statue (RFP Pose) -->
+        <!-- Cast-Bronze Macho Man Statue -->
         <svg class="statue-svg" viewBox="0 0 170 212" xmlns="http://www.w3.org/2000/svg" aria-label="Cast-Bronze Randy Savage Statue">
           <defs>
             <linearGradient id="bronzeBody" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -246,26 +313,18 @@
               <stop offset="100%" stop-color="#4a2e11"/>
             </linearGradient>
           </defs>
-          <!-- Raised pointing right arm -->
           <path d="M62 12 L65 12 L67 24 L69 52 L60 55 L58 24 Z" fill="url(#bronzeHighlight)"/>
           <circle cx="63.5" cy="11" r="2.2" fill="#d8a258"/>
-          <!-- Flowing open robe / cape -->
           <path d="M58 52 C38 56, 30 74, 38 86 C45 92, 54 84, 62 84 L48 166 L118 176 L104 72 C108 62, 98 52, 86 52 Z" fill="url(#bronzeBody)"/>
-          <!-- Head, beard & flowing hair -->
           <path d="M72 44 C72 34, 90 34, 91 45 C92 52, 88 58, 82 58 C75 58, 72 52, 72 44 Z" fill="url(#bronzeHighlight)"/>
           <path d="M71 41 C66 46, 65 54, 69 58 C73 56, 74 50, 74 44 Z" fill="#3e2710"/>
-          <!-- Torso & left flexed arm -->
           <path d="M66 56 L92 58 L95 94 L68 94 Z" fill="url(#bronzeHighlight)"/>
           <path d="M92 60 L108 82 L98 94 L88 86" fill="url(#bronzeBody)" stroke="#3e2710" stroke-width="1.5"/>
-          <!-- Trunks -->
           <path d="M68 94 L95 94 L93 110 L69 110 Z" fill="#5c3a16"/>
-          <!-- Dynamic stance legs & boots -->
           <path d="M69 110 L81 110 L74 146 L67 184 L55 184 L62 144 Z" fill="url(#bronzeHighlight)"/>
           <path d="M82 110 L94 110 L106 142 L102 174 L90 174 L92 145 Z" fill="url(#bronzeBody)"/>
-          <!-- Boots -->
           <path d="M53 184 L74 184 L75 190 L51 190 Z" fill="#3e2710"/>
           <path d="M88 174 L109 174 L110 180 L87 180 Z" fill="#3e2710"/>
-          <!-- Bronze base slab & pedestal -->
           <polygon points="24,190 146,190 154,198 16,198" fill="url(#bronzePlinth)"/>
           <rect x="20" y="198" width="130" height="12" rx="2" fill="#3e2710"/>
         </svg>
@@ -274,16 +333,14 @@
       <button type="button" class="btn-swap" id="swapBtn">Upgrade to Bronze</button>
     </section>
 
-    <!-- 2. LORE SECTION -->
+    <!-- 4. LORE SECTION -->
     <section class="lore-sec">
-      <h1>Poffo Family Festivus</h1>
-      <p class="sub">Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.</p>
       <div class="lore-label">The family lore</div>
       <div class="fact-box" id="factBox"></div>
       <button type="button" class="btn-fact" id="factBtn">Tell me more</button>
     </section>
 
-    <!-- 3. PLEDGE FORM -->
+    <!-- 5. PLEDGE FORM -->
     <section class="pledge-sec">
       <h2>Pledge to fund the Macho Monument as Your Festivus Miracle.</h2>
       <p class="pledge-sub">This is a pledge only. No donations are collected today.</p>
