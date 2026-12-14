@@ -72,7 +72,7 @@
 
     /* 2. Vintage Polaroid with Single-Line Mobile Signature */
     .polaroid-wrap {
-      margin: 0 auto 24px;
+      margin: 0 auto 14px;
       max-width: 420px;
     }
     .polaroid {
@@ -127,6 +127,56 @@
       max-width: 100%;
     }
 
+    /* Share Card Bar (Under Polaroid) */
+    .share-bar {
+      max-width: 420px;
+      margin: 0 auto 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 10px;
+      border-radius: 8px;
+      border: 2px solid var(--wood-dark);
+      font-size: clamp(.76rem, 3.2vw, .85rem);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 var(--wood-dark);
+      transition: transform .1s ease, background .15s ease;
+    }
+    .btn-share:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .btn-chat {
+      background: var(--pine);
+      color: #fffdf8;
+    }
+    .btn-chat:hover {
+      background: #173823;
+    }
+    .btn-ig {
+      background: #fffdf8;
+      color: var(--ink);
+    }
+    .btn-ig:hover {
+      background: var(--cream-alt);
+    }
+    .share-status {
+      grid-column: 1 / -1;
+      font-size: .8rem;
+      font-weight: 800;
+      color: var(--pine);
+      min-height: 1.2em;
+      margin-top: 2px;
+    }
+
     /* Shared Barbell Pill Crest (Used for Lore & "We need your help") */
     .barbell-pill {
       display: inline-flex;
@@ -158,7 +208,7 @@
 
     /* 3. Lore Section */
     .lore-sec {
-      margin: 24px 0 22px;
+      margin: 20px 0 22px;
       padding-top: 22px;
       border-top: 2px dashed var(--line);
     }
@@ -362,7 +412,7 @@
     <figure class="polaroid-wrap">
       <div class="polaroid">
         <div class="photo-crop">
-          <img src="macho-festivus.jpg" alt="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
+          <img id="polaroidImg" src="macho-festivus.jpg" alt="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
         </div>
         <figcaption class="polaroid-cap">
           May your grievances be short and your Feats of Strength undefeated.<br />
@@ -370,6 +420,13 @@
         </figcaption>
       </div>
     </figure>
+
+    <!-- SHARE CARD BAR -->
+    <div class="share-bar">
+      <button type="button" class="btn-share btn-chat" id="shareChatBtn">&#128172; Send to Group Chat</button>
+      <button type="button" class="btn-share btn-ig" id="shareIgBtn">&#128248; Post to IG Story</button>
+      <div class="share-status" id="shareStatus"></div>
+    </div>
 
     <!-- 3. LORE SECTION: BARBELL SIDE-FLANKED PILL -->
     <section class="lore-sec">
@@ -507,6 +564,154 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsf7BZYBWoM6as5p8yqTAcpg6CFnVeBSRLZInAY2ikSxvj-Yma7GHU5_ahzEdH4y4/exec";
     const GOAL = 50000;
+
+    // 0. Share to Group Chat & IG Story
+    const shareStatus = document.getElementById("shareStatus");
+    const shareUrl = window.location.href;
+    const shareText = "May your grievances be short and your Feats of Strength undefeated. Happy Festivus from the Poffos:";
+
+    function showStatus(msg) {
+      shareStatus.textContent = msg;
+      setTimeout(() => { if (shareStatus.textContent === msg) shareStatus.textContent = ""; }, 3500);
+    }
+
+    document.getElementById("shareChatBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Happy Festivus from the Poffos", text: shareText, url: shareUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+        showStatus("Copied card & link — paste into your group chat!");
+      } catch {
+        showStatus("Copy this link to share: " + shareUrl);
+      }
+    });
+
+    document.getElementById("shareIgBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("shareIgBtn");
+      btn.disabled = true;
+      showStatus("Creating 1970s Story card...");
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1920;
+        const ctx = canvas.getContext("2d");
+
+        // Wood-paneled 1970s basement background
+        const slatW = 108;
+        for (let x = 0; x < 1080; x += slatW) {
+          const g = ctx.createLinearGradient(x, 0, x + slatW, 0);
+          g.addColorStop(0, "#4a2611");
+          g.addColorStop(0.5, "#5c3117");
+          g.addColorStop(0.94, "#4a2611");
+          g.addColorStop(0.95, "#2c1608");
+          g.addColorStop(1, "#2c1608");
+          ctx.fillStyle = g;
+          ctx.fillRect(x, 0, slatW, 1920);
+        }
+
+        // Cream card container
+        ctx.fillStyle = "#fbf5e8";
+        ctx.strokeStyle = "#2c1608";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.roundRect(70, 170, 940, 1580, 36);
+        ctx.fill();
+        ctx.stroke();
+
+        // Top Header Text
+        ctx.fillStyle = "#1e462d";
+        ctx.font = "900 32px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("✦ POFFO FAMILY ✦", 540, 275);
+
+        ctx.fillStyle = "#8f1d19";
+        ctx.font = "900 106px Georgia, serif";
+        ctx.fillText("FESTIVUS", 540, 385);
+
+        ctx.fillStyle = "#3d2414";
+        ctx.font = "700 26px 'Courier New', monospace";
+        ctx.fillText("DOWNERS GROVE, IL • EST. 1969", 540, 440);
+
+        // White Polaroid Card
+        ctx.save();
+        ctx.translate(540, 940);
+        ctx.rotate(-0.02);
+        ctx.fillStyle = "#fffdf9";
+        ctx.shadowColor = "rgba(36, 19, 8, 0.28)";
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 14;
+        ctx.fillRect(-410, -420, 820, 860);
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = "#d8c8aa";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(-410, -420, 820, 860);
+
+        // Draw Photo (cropped to hide bottom-left IG icon)
+        const img = document.getElementById("polaroidImg");
+        if (img && img.complete && img.naturalWidth > 0) {
+          const sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight * 0.86;
+          ctx.drawImage(img, sx, sy, sw, sh, -375, -385, 750, 490);
+        }
+
+        // Typewriter Greeting inside Polaroid
+        ctx.fillStyle = "#241308";
+        ctx.font = "700 29px 'Courier New', monospace";
+        ctx.fillText("May your grievances be short and", 0, 175);
+        ctx.fillText("your Feats of Strength undefeated.", 0, 218);
+
+        // Red Holiday Banner inside Polaroid
+        ctx.fillStyle = "#8f1d19";
+        ctx.beginPath();
+        ctx.roundRect(-345, 265, 690, 76, 12);
+        ctx.fill();
+        ctx.fillStyle = "#fffdf8";
+        ctx.font = "900 32px Georgia, serif";
+        ctx.fillText("✦ Happy Festivus from the Poffos ✦", 0, 314);
+        ctx.restore();
+
+        // Bottom Callout
+        ctx.fillStyle = "#3d2414";
+        ctx.font = "700 32px Georgia, serif";
+        ctx.fillText("Help bring a 7-foot bronze Randy Savage", 540, 1525);
+        ctx.fillText("to Downtown Downers Grove in 2027.", 540, 1572);
+
+        ctx.fillStyle = "#b84315";
+        ctx.font = "900 34px 'Courier New', monospace";
+        ctx.fillText(window.location.host || "MachoMonument.com", 540, 1665);
+
+        const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+        const file = new File([blob], "poffo-festivus-story.png", { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Happy Festivus from the Poffos",
+            text: shareText
+          });
+          showStatus("Ready for your IG Story!");
+        } else {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "poffo-festivus-story.png";
+          a.click();
+          showStatus("Saved Story image — upload it to your IG Story!");
+        }
+      } catch (err) {
+        if (!err || err.name !== "AbortError") {
+          showStatus("Screenshot the card to post straight to your IG Story!");
+        } else {
+          shareStatus.textContent = "";
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     // 1. Rotating Single-Sentence Poffo Facts (4 items)
     const facts = [
