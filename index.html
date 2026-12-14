@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Poffo Family Festivus" />
   <meta property="og:title" content="Happy Festivus from the Poffos" />
-  <meta property="og:description" content="May your grievances be short and your Feats of Strength undefeated. Help bring a 7-foot bronze Randy Savage to Downers Grove in 2027." />
+  <meta property="og:description" content="May your grievances be short and your Feats of Strength undefeated. Help us build a 7-foot bronze &ldquo;Macho Man&rdquo; Randy Savage statue at the Downers Grove Main Street Train Station in 2027." />
   <meta property="og:url" content="https://poffofamilyfestivus.com/" />
   <meta property="og:image" content="https://poffofamilyfestivus.com/macho-festivus.jpg" />
   <meta property="og:image:alt" content="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
@@ -87,7 +87,7 @@
 
     /* 2. Vintage Polaroid with Single-Line Mobile Signature */
     .polaroid-wrap {
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       max-width: 420px;
     }
     .polaroid {
@@ -142,13 +142,13 @@
       max-width: 100%;
     }
 
-    /* Share Card Bar (Under Polaroid) */
+    /* Share Card Bar (Tightened, no dead gap underneath) */
     .share-bar {
       max-width: 420px;
-      margin: 0 auto 22px;
+      margin: 0 auto 14px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      column-gap: 9px;
     }
     .btn-share {
       display: inline-flex;
@@ -188,11 +188,13 @@
       font-size: .8rem;
       font-weight: 800;
       color: var(--pine);
-      min-height: 1.2em;
-      margin-top: 2px;
+      margin-top: 8px;
+    }
+    .share-status:empty {
+      display: none;
     }
 
-    /* Shared Barbell Pill Crest (Used for Lore & "We need your help") */
+    /* Shared Barbell Pill Crest */
     .barbell-pill {
       display: inline-flex;
       align-items: center;
@@ -223,8 +225,8 @@
 
     /* 3. Lore Section */
     .lore-sec {
-      margin: 20px 0 22px;
-      padding-top: 22px;
+      margin: 0 0 20px;
+      padding-top: 18px;
       border-top: 2px dashed var(--line);
     }
     .lore-sec .barbell-pill {
@@ -258,14 +260,29 @@
     }
     .btn-fact:hover { background: var(--cream-alt); }
 
-    /* 4. Banner Pill Below "What else happened?" */
+    /* 4. Banner Pill & Clear Statue Mission Pitch */
     .help-banner-wrap {
-      margin: 22px 0 20px;
-      padding-top: 22px;
+      margin: 20px 0 16px;
+      padding-top: 20px;
       border-top: 2px dashed var(--line);
     }
     .help-banner-wrap .pill-title {
       color: var(--holly);
+    }
+    .mission-pitch {
+      margin: 14px auto 0;
+      max-width: 465px;
+      font-size: .98rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .mission-cta {
+      margin: 10px auto 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--burnt);
     }
 
     /* 5. Pledge Form */
@@ -275,16 +292,13 @@
       padding-bottom: 28px;
       border-bottom: 2px dashed var(--line);
     }
-    .pledge-sec h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.42rem;
-      font-weight: 900;
+    .pledge-sub {
+      font-size: .88rem;
+      color: var(--muted);
       text-align: center;
-      line-height: 1.25;
-      margin-bottom: 6px;
-      color: var(--ink);
+      margin-bottom: 16px;
+      font-weight: 700;
     }
-    .pledge-sub { font-size: .9rem; color: var(--muted); text-align: center; margin-bottom: 18px; font-weight: 600; }
     .thermo { background: var(--cream-alt); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
     .thermo-top { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: .9rem; }
     .raised { font-weight: 900; color: var(--burnt); }
@@ -490,11 +504,15 @@
           <rect x="31" y="5" width="4" height="10" rx="1.5" fill="#2c1608"/>
         </svg>
       </div>
+
+      <p class="mission-pitch">
+        Help us build a 7-foot bronze &ldquo;Macho Man&rdquo; Randy Savage statue at the Downers Grove Main Street Train Station in 2027.
+      </p>
+      <p class="mission-cta">Add your pledge to help fund the Macho Monument Today!</p>
     </div>
 
     <!-- 5. PLEDGE FORM -->
     <section class="pledge-sec">
-      <h2>Pledge to fund the Macho Monument as Your Festivus Miracle.</h2>
       <p class="pledge-sub">This is a pledge only. No donations are collected today.</p>
       <div class="thermo">
         <div class="thermo-top"><span class="raised" id="raised">$0 pledged</span><span class="goal">Goal: $50,000.00</span></div>
@@ -599,7 +617,6 @@
       const w = 820, h = 242;
       const x = -w / 2, y = -h / 2;
 
-      // Outer cream pill
       ctx.fillStyle = "#f3e7cf";
       ctx.strokeStyle = "#2c1608";
       ctx.lineWidth = 7;
@@ -608,7 +625,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Inner burnt-orange stitched border
       ctx.strokeStyle = "#b84315";
       ctx.lineWidth = 3;
       ctx.setLineDash([11, 7]);
@@ -643,7 +659,6 @@
       ctx.beginPath(); ctx.roundRect(0, 124, 44, 12, 4); ctx.fill();
       ctx.restore();
 
-      // Stacked Crest Typography
       ctx.textAlign = "center";
       ctx.fillStyle = "#1e462d";
       ctx.font = "900 26px Georgia, 'Times New Roman', serif";
@@ -660,14 +675,13 @@
       ctx.restore();
     }
 
-    // Draws the Polaroid card centered at (cx, cy) with natural 16:10 photo proportions (no vertical stretch)
+    // Draws the Polaroid card centered at (cx, cy) with natural 16:10 photo proportions
     function drawPolaroid(ctx, cx, cy, scale) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(-0.018);
       ctx.scale(scale, scale);
 
-      // Polaroid paper backing
       ctx.fillStyle = "#fffdf9";
       ctx.shadowColor = "rgba(36, 19, 8, 0.30)";
       ctx.shadowBlur = 32;
@@ -678,7 +692,6 @@
       ctx.lineWidth = 3;
       ctx.strokeRect(-410, -405, 820, 810);
 
-      // Photo frame (750 x 468 = exact 16:10 aspect ratio, cropped top-aligned to remove bottom-left IG icon)
       const img = document.getElementById("polaroidImg");
       const frameW = 750, frameH = 468;
       ctx.fillStyle = "#2b2118";
@@ -702,14 +715,12 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(-375, -370, frameW, frameH);
 
-      // Typewriter Greeting inside Polaroid
       ctx.textAlign = "center";
       ctx.fillStyle = "#241308";
       ctx.font = "700 28px 'Courier New', Courier, monospace";
       ctx.fillText("May your grievances be short and", 0, 158);
       ctx.fillText("your Feats of Strength undefeated.", 0, 198);
 
-      // Crimson Holiday Banner inside Polaroid
       ctx.fillStyle = "#8f1d19";
       ctx.beginPath();
       ctx.roundRect(-345, 245, 690, 74, 12);
@@ -721,7 +732,6 @@
       ctx.restore();
     }
 
-    // Build Group Chat Polaroid PNG (1080 x 1080 square card)
     async function buildGroupChatFile() {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
@@ -745,14 +755,12 @@
       return new File([blob], "poffo-festivus-card.png", { type: "image/png" });
     }
 
-    // Build Clean 9:16 IG Story PNG (1080 x 1920) with Stitched Crest + Polaroid
     async function buildIgStoryFile() {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
       canvas.height = 1920;
       const ctx = canvas.getContext("2d");
 
-      // 1970s Wood Paneling Background
       const slatW = 108;
       for (let x = 0; x < 1080; x += slatW) {
         const g = ctx.createLinearGradient(x, 0, x + slatW, 0);
@@ -765,7 +773,6 @@
         ctx.fillRect(x, 0, slatW, 1920);
       }
 
-      // Cream Card Frame (Safe-zone margins for IG Story UI)
       ctx.fillStyle = "#fbf5e8";
       ctx.strokeStyle = "#2c1608";
       ctx.lineWidth = 10;
@@ -774,13 +781,9 @@
       ctx.fill();
       ctx.stroke();
 
-      // Stitched Poffo Family Festivus Crest with Barbell & Pole
       drawStitchedCrest(ctx, 540, 425, 0.98);
-
-      // Center Polaroid (Unstretched 16:10 photo + greeting)
       drawPolaroid(ctx, 540, 1030, 1.0);
 
-      // Clean Footer URL Pill
       ctx.fillStyle = "#2c1608";
       ctx.beginPath();
       ctx.roundRect(270, 1525, 540, 68, 34);
@@ -795,7 +798,6 @@
       return new File([blob], "poffo-festivus-story.png", { type: "image/png" });
     }
 
-    // 1. Send to Group Chat (Shares Polaroid Image + Link)
     document.getElementById("shareChatBtn").addEventListener("click", async () => {
       const btn = document.getElementById("shareChatBtn");
       btn.disabled = true;
@@ -834,7 +836,6 @@
       }
     });
 
-    // 2. Post to IG Story (Shares 9:16 Story Card)
     document.getElementById("shareIgBtn").addEventListener("click", async () => {
       const btn = document.getElementById("shareIgBtn");
       btn.disabled = true;
