@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poffo Family Festivus | Macho Monument Movement</title>
-  <meta name="description" content="Before Frank Costanza had an aluminum pole, Downers Grove had the Poffos. Pledge your Festivus support to bring a bronze Randy Savage statue to Main Street Station." />
+  <meta name="description" content="Before Frank Costanza had an aluminum pole, the feats of strength and the airing of the grievances, Downers Grove had the Poffo Family." />
   <meta property="og:title" content="Poffo Family Festivus — Downers Grove, IL" />
-  <meta property="og:description" content="No tinsel. No fluff. Just bronze civic pride in 60515 & 60516." />
+  <meta property="og:description" content="No tinsel. Just bronze civic pride in 60515 & 60516." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://poffofamilyfestivus.com/" />
 
@@ -183,14 +183,14 @@
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.12;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       color: #ffffff;
     }
 
     .subhead {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: var(--aluminum-light);
-      max-width: 480px;
+      max-width: 510px;
       margin: 0 auto 28px;
     }
 
@@ -226,27 +226,80 @@
       margin-bottom: 18px;
     }
 
-    .poffo-list {
-      list-style: none;
+    /* Single-Item Rotating Lore Display */
+    .lore-spotlight {
+      background: var(--bg-card-alt);
+      border-left: 3px solid var(--bronze-bright);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 16px 14px;
+      margin-bottom: 16px;
+      min-height: 118px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: center;
+      transition: opacity 0.18s ease;
     }
 
-    .poffo-item {
-      background: var(--bg-card-alt);
-      border-left: 3px solid var(--aluminum-mid);
-      padding: 12px 14px;
-      border-radius: 0 10px 10px 0;
-      font-size: 0.95rem;
+    .lore-spotlight.fading {
+      opacity: 0.25;
+    }
+
+    .lore-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--aluminum-mid);
+      margin-bottom: 4px;
+    }
+
+    .lore-headline {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .lore-body {
+      font-size: 0.96rem;
       color: #e2e8f0;
     }
 
-    .poffo-item strong {
+    .lore-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-lore {
+      flex: 1 1 auto;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--aluminum-mid);
+      background: rgba(226, 232, 240, 0.06);
       color: #ffffff;
-      display: block;
-      margin-bottom: 2px;
-      font-size: 0.98rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-lore:hover {
+      background: rgba(226, 232, 240, 0.14);
+      border-color: var(--bronze-bright);
+    }
+
+    .btn-lore:active {
+      transform: scale(0.99);
+    }
+
+    .lore-counter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     /* Thermometer */
@@ -470,34 +523,34 @@
       </div>
 
       <h1>Poffo Family Festivus.</h1>
-      <p class="subhead">Before Frank Costanza had an aluminum pole, Downers Grove had the Poffos.</p>
+      <p class="subhead">Before Frank Costanza had an aluminum pole, the feats of strength and the airing of the grievances, Downers Grove had the Poffo Family.</p>
     </div>
 
-    <!-- BLOCK 2: THE LORE -->
+    <!-- BLOCK 2: ROTATING POFFO FAMILY FESTIVUS LORE (ONE AT A TIME) -->
     <section class="card">
       <div class="section-kicker">Downers Grove Roots</div>
-      <h2>No Tinsel. Just Iron, Poetry &amp; Bronze.</h2>
+      <h2>Poffo Family Festivus Lore</h2>
       <p class="lore-intro">
-        Long before Festivus became a December 23 tradition, the Poffo family turned their Downers Grove home into a laboratory for physical grit, unforgettable promos, and zero-fluff civic pride.
+        Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.
       </p>
 
-      <ul class="poffo-list">
-        <li class="poffo-item">
-          <strong>Angelo Poffo &mdash; The Original Feats of Strength</strong>
-          The patriarch who set a world record with 6,033 consecutive sit-ups&mdash;making &ldquo;Feats of Strength&rdquo; a Tuesday afternoon in Downers Grove.
-        </li>
-        <li class="poffo-item">
-          <strong>Randy Poffo (DGN &rsquo;71) &mdash; The Airing of Grievances</strong>
-          The future Macho Man who turned every grievance into a legendary promo&mdash;starting with why his hometown still doesn&rsquo;t have a bronze statue at the Main Street Train Station.
-        </li>
-        <li class="poffo-item">
-          <strong>Lanny Poffo (DGN &rsquo;73) &mdash; The Festivus Poet Laureate</strong>
-          &ldquo;The Genius,&rdquo; who wrote original holiday verse on frisbees instead of wasting money on tinsel.
-        </li>
-      </ul>
+      <div class="lore-spotlight" id="loreSpotlight">
+        <div class="lore-tag" id="loreTag">Angelo Poffo &bull; Feats of Strength</div>
+        <div class="lore-headline" id="loreHeadline">6,033 Consecutive Sit-Ups</div>
+        <div class="lore-body" id="loreBody">
+          While serving in the U.S. Navy in 1945, family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups over four hours. In Downers Grove, Feats of Strength was just a regular Tuesday.
+        </div>
+      </div>
+
+      <div class="lore-footer-row">
+        <button type="button" class="btn-lore" id="nextLoreBtn">
+          Show more Poffo Family Festivus lore
+        </button>
+        <span class="lore-counter" id="loreCounter">1 of 10</span>
+      </div>
     </section>
 
-    <!-- BLOCK 3: THE FESTIVUS PLEDGE -->
+    <!-- BLOCK 3: THE HUMAN FUND FESTIVUS PLEDGE -->
     <section class="card">
       <div class="section-kicker">The Human Fund, Downers Grove Edition</div>
       <h2>A Donation Has Been Made in Your Name.</h2>
@@ -580,7 +633,6 @@
     const tapHint = document.getElementById("tapHint");
     let isBronze = false;
 
-    // Optional audio support if oh-yeah.mp3 is dropped into the repo root
     const machoAudio = new Audio("oh-yeah.mp3");
 
     function togglePole() {
@@ -606,7 +658,85 @@
       }
     });
 
-    // 2. Load Live Pledge Total from Google Sheet
+    // 2. Rotating Poffo Family Festivus Lore (One at a Time)
+    const poffoLore = [
+      {
+        tag: "Angelo Poffo • Feats of Strength",
+        headline: "6,033 Consecutive Sit-Ups",
+        body: "While serving in the U.S. Navy in 1945, family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups over four hours. In Downers Grove, Feats of Strength was just a regular Tuesday."
+      },
+      {
+        tag: "Randy Poffo • DGN Class of ’71",
+        headline: "The Original Airing of Grievances",
+        body: "Long before cutting promos with Mean Gene Okerlund, Downers Grove North catcher Randy Poffo could turn any minor inconvenience into a 90-second masterclass in righteous indignation."
+      },
+      {
+        tag: "Lanny Poffo • DGN Class of ’73",
+        headline: "Festivus Poetry on a Frisbee",
+        body: "Before wrestling as “The Genius,” Lanny Poffo walked the halls of Downers Grove North. On Poffo Family Festivus, holiday verses are written on frisbees instead of greeting cards."
+      },
+      {
+        tag: "Downers Grove Roots • 60515",
+        headline: "The Basement Gym Standard",
+        body: "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting. Angelo Poffo filled his Downers Grove basement with iron plates for the exact same reason."
+      },
+      {
+        tag: "Feats of Strength • The Pinfall Rule",
+        headline: "Nobody Pinned Angelo",
+        body: "Official Festivus rules state the holiday cannot end until the head of the household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January."
+      },
+      {
+        tag: "Randy & Lanny • Brothers in Arms",
+        headline: "From DGN Athletics to ICW",
+        body: "Both Randy and Lanny sharpened their competitive edge playing high school sports in Downers Grove before helping build International Championship Wrestling with their dad."
+      },
+      {
+        tag: "Festivus Miracles • Main Street Station",
+        headline: "2027 Bronze Destiny",
+        body: "A Festivus miracle doesn’t require a flashing red light. It only requires a 7-foot cast-bronze Randy Savage standing proud at the Main Street Train Station in 2027."
+      },
+      {
+        tag: "Angelo Poffo • The Masked Miser",
+        headline: "Zero Fluff, Maximum Grit",
+        body: "Angelo wrestled well into his fifties under a mask as The Miser, proving that thrift, toughness, and zero-frills Festivus discipline run deep in the Poffo bloodline."
+      },
+      {
+        tag: "Randy Poffo • Cream of the Crop",
+        headline: "Unjustifiably in a Position",
+        body: "Randy famously explained that the cream always rises to the top. Downers Grove raised the cream of the crop, and it is time our downtown train station reflected that."
+      },
+      {
+        tag: "The Human Fund • 60515 & 60516",
+        headline: "Bronze Over Tinsel",
+        body: "Tinsel gets tangled and ends up in the vacuum by New Year’s Day. Cast bronze endures for centuries in Downtown Downers Grove."
+      }
+    ];
+
+    let currentLoreIndex = 0;
+    const loreSpotlight = document.getElementById("loreSpotlight");
+    const loreTag = document.getElementById("loreTag");
+    const loreHeadline = document.getElementById("loreHeadline");
+    const loreBody = document.getElementById("loreBody");
+    const loreCounter = document.getElementById("loreCounter");
+    const nextLoreBtn = document.getElementById("nextLoreBtn");
+
+    function showNextLore() {
+      loreSpotlight.classList.add("fading");
+
+      setTimeout(() => {
+        currentLoreIndex = (currentLoreIndex + 1) % poffoLore.length;
+        const item = poffoLore[currentLoreIndex];
+        loreTag.textContent = item.tag;
+        loreHeadline.textContent = item.headline;
+        loreBody.textContent = item.body;
+        loreCounter.textContent = `${currentLoreIndex + 1} of ${poffoLore.length}`;
+        loreSpotlight.classList.remove("fading");
+      }, 150);
+    }
+
+    nextLoreBtn.addEventListener("click", showNextLore);
+
+    // 3. Load Live Pledge Total from Google Sheet
     const totalRaisedDisplay = document.getElementById("totalRaisedDisplay");
     const progressFill = document.getElementById("progressFill");
 
@@ -633,7 +763,7 @@
 
     fetchPledgeTotal();
 
-    // 3. Submit Pledge to Google Sheet
+    // 4. Submit Pledge to Google Sheet
     const pledgeForm = document.getElementById("pledgeForm");
     const submitBtn = document.getElementById("submitBtn");
     const formStatus = document.getElementById("formStatus");
@@ -645,7 +775,7 @@
       const amount = parseFloat(document.getElementById("pledgeAmount").value);
 
       if (!name || !email || isNaN(amount) || amount <= 0) {
-        formStatus.textContent = "Please enter your name, email, and a valid pledge amount.";
+        formStatus.textContent = "Please enter a valid name, email, and pledge amount.";
         formStatus.className = "form-status error";
         return;
       }
@@ -682,7 +812,7 @@
       }
     });
 
-    // 4. Group Chat Text Shuffler + Copy
+    // 5. Group Chat Text Shuffler + Copy
     const shareQuotes = [
       "I find tinsel distracting. Instead of gifts this year, I pledged to the Macho Man statue in Downers Grove: poffofamilyfestivus.com",
       "A Festivus donation has been made in your name to the Macho Monument Movement in 60515: poffofamilyfestivus.com",
