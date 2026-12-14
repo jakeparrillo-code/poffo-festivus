@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poffo Family Festivus | Macho Monument Movement</title>
+  <meta name="description" content="May your grievances be short and your Feats of Strength undefeated. Happy Festivus from the Poffos in Downers Grove, Illinois." />
+
+  <!-- Open Graph / Group Chat Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Poffo Family Festivus" />
+  <meta property="og:title" content="Happy Festivus from the Poffos" />
+  <meta property="og:description" content="May your grievances be short and your Feats of Strength undefeated. Help bring a 7-foot bronze Randy Savage to Downers Grove in 2027." />
+  <meta property="og:url" content="https://poffofamilyfestivus.com/" />
+  <meta property="og:image" content="https://poffofamilyfestivus.com/macho-festivus.jpg" />
+  <meta property="og:image:alt" content="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Happy Festivus from the Poffos" />
+  <meta name="twitter:description" content="May your grievances be short and your Feats of Strength undefeated. Happy Festivus from the Poffos." />
+  <meta name="twitter:image" content="https://poffofamilyfestivus.com/macho-festivus.jpg" />
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233e2212'/%3E%3Crect x='29' y='10' width='6' height='42' rx='2' fill='%23cbd5e1'/%3E%3Crect x='16' y='50' width='32' height='5' rx='2.5' fill='%23d97706'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -565,7 +580,7 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsf7BZYBWoM6as5p8yqTAcpg6CFnVeBSRLZInAY2ikSxvj-Yma7GHU5_ahzEdH4y4/exec";
     const GOAL = 50000;
 
-    // 0. Share to Group Chat & IG Story
+    // 0. Share Helpers (Stitched Crest + Polaroid Canvas + Group Chat + IG Story)
     const shareStatus = document.getElementById("shareStatus");
     const shareUrl = window.location.href;
     const shareText = "May your grievances be short and your Feats of Strength undefeated. Happy Festivus from the Poffos:";
@@ -575,129 +590,266 @@
       setTimeout(() => { if (shareStatus.textContent === msg) shareStatus.textContent = ""; }, 3500);
     }
 
+    // Draws the stitched Poffo Family Festivus crest with barbell + pole centered at (cx, cy)
+    function drawStitchedCrest(ctx, cx, cy, scale) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      const w = 820, h = 242;
+      const x = -w / 2, y = -h / 2;
+
+      // Outer cream pill
+      ctx.fillStyle = "#f3e7cf";
+      ctx.strokeStyle = "#2c1608";
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner burnt-orange stitched border
+      ctx.strokeStyle = "#b84315";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([11, 7]);
+      ctx.beginPath();
+      ctx.roundRect(x + 14, y + 14, w - 28, h - 28, 25);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Left Dumbbell Icon
+      ctx.save();
+      ctx.translate(x + 48, -28);
+      ctx.fillStyle = "#2c1608";
+      ctx.beginPath(); ctx.roundRect(0, 12, 12, 40, 4); ctx.fill();
+      ctx.fillStyle = "#4d6b3c";
+      ctx.beginPath(); ctx.roundRect(14, 4, 12, 56, 4); ctx.fill();
+      ctx.fillStyle = "#2c1608";
+      ctx.fillRect(26, 26, 32, 12);
+      ctx.fillStyle = "#4d6b3c";
+      ctx.beginPath(); ctx.roundRect(58, 4, 12, 56, 4); ctx.fill();
+      ctx.fillStyle = "#2c1608";
+      ctx.beginPath(); ctx.roundRect(72, 12, 12, 40, 4); ctx.fill();
+      ctx.restore();
+
+      // Right Aluminum Festivus Pole Icon
+      ctx.save();
+      ctx.translate(x + w - 98, -68);
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath(); ctx.roundRect(16, 0, 12, 124, 4); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(19, 0, 4, 124);
+      ctx.fillStyle = "#2c1608";
+      ctx.beginPath(); ctx.roundRect(0, 124, 44, 12, 4); ctx.fill();
+      ctx.restore();
+
+      // Stacked Crest Typography
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#1e462d";
+      ctx.font = "900 26px Georgia, 'Times New Roman', serif";
+      ctx.fillText("✦  P O F F O   F A M I L Y  ✦", 0, y + 58);
+
+      ctx.fillStyle = "#8f1d19";
+      ctx.font = "900 88px Georgia, 'Times New Roman', serif";
+      ctx.fillText("FESTIVUS", 0, y + 148);
+
+      ctx.fillStyle = "#3d2414";
+      ctx.font = "700 23px 'Courier New', Courier, monospace";
+      ctx.fillText("DOWNERS GROVE, IL • EST. 1969", 0, y + 196);
+
+      ctx.restore();
+    }
+
+    // Draws the Polaroid card centered at (cx, cy) with natural 16:10 photo proportions (no vertical stretch)
+    function drawPolaroid(ctx, cx, cy, scale) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.018);
+      ctx.scale(scale, scale);
+
+      // Polaroid paper backing
+      ctx.fillStyle = "#fffdf9";
+      ctx.shadowColor = "rgba(36, 19, 8, 0.30)";
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 14;
+      ctx.fillRect(-410, -405, 820, 810);
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "#d8c8aa";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(-410, -405, 820, 810);
+
+      // Photo frame (750 x 468 = exact 16:10 aspect ratio, cropped top-aligned to remove bottom-left IG icon)
+      const img = document.getElementById("polaroidImg");
+      const frameW = 750, frameH = 468;
+      ctx.fillStyle = "#2b2118";
+      ctx.fillRect(-375, -370, frameW, frameH);
+
+      if (img && img.complete && img.naturalWidth > 0) {
+        const cropH = img.naturalHeight * 0.86;
+        const srcRatio = img.naturalWidth / cropH;
+        const dstRatio = frameW / frameH;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = cropH;
+        if (srcRatio > dstRatio) {
+          sw = cropH * dstRatio;
+          sx = (img.naturalWidth - sw) / 2;
+        } else {
+          sh = img.naturalWidth / dstRatio;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, -375, -370, frameW, frameH);
+      }
+
+      ctx.strokeStyle = "#cfc0a3";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-375, -370, frameW, frameH);
+
+      // Typewriter Greeting inside Polaroid
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#241308";
+      ctx.font = "700 28px 'Courier New', Courier, monospace";
+      ctx.fillText("May your grievances be short and", 0, 158);
+      ctx.fillText("your Feats of Strength undefeated.", 0, 198);
+
+      // Crimson Holiday Banner inside Polaroid
+      ctx.fillStyle = "#8f1d19";
+      ctx.beginPath();
+      ctx.roundRect(-345, 245, 690, 74, 12);
+      ctx.fill();
+      ctx.fillStyle = "#fffdf8";
+      ctx.font = "900 32px Georgia, 'Times New Roman', serif";
+      ctx.fillText("✦ Happy Festivus from the Poffos ✦", 0, 293);
+
+      ctx.restore();
+    }
+
+    // Build Group Chat Polaroid PNG (1080 x 1080 square card)
+    async function buildGroupChatFile() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1080;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#fbf5e8";
+      ctx.fillRect(0, 0, 1080, 1080);
+      ctx.strokeStyle = "#2c1608";
+      ctx.lineWidth = 18;
+      ctx.strokeRect(9, 9, 1062, 1062);
+
+      drawPolaroid(ctx, 540, 515, 1.12);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#b84315";
+      ctx.font = "900 28px 'Courier New', Courier, monospace";
+      ctx.fillText("PoffoFamilyFestivus.com", 540, 1022);
+
+      const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+      return new File([blob], "poffo-festivus-card.png", { type: "image/png" });
+    }
+
+    // Build Clean 9:16 IG Story PNG (1080 x 1920) with Stitched Crest + Polaroid
+    async function buildIgStoryFile() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+
+      // 1970s Wood Paneling Background
+      const slatW = 108;
+      for (let x = 0; x < 1080; x += slatW) {
+        const g = ctx.createLinearGradient(x, 0, x + slatW, 0);
+        g.addColorStop(0, "#4a2611");
+        g.addColorStop(0.5, "#5c3117");
+        g.addColorStop(0.94, "#4a2611");
+        g.addColorStop(0.95, "#2c1608");
+        g.addColorStop(1, "#2c1608");
+        ctx.fillStyle = g;
+        ctx.fillRect(x, 0, slatW, 1920);
+      }
+
+      // Cream Card Frame (Safe-zone margins for IG Story UI)
+      ctx.fillStyle = "#fbf5e8";
+      ctx.strokeStyle = "#2c1608";
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.roundRect(70, 235, 940, 1450, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      // Stitched Poffo Family Festivus Crest with Barbell & Pole
+      drawStitchedCrest(ctx, 540, 425, 0.98);
+
+      // Center Polaroid (Unstretched 16:10 photo + greeting)
+      drawPolaroid(ctx, 540, 1030, 1.0);
+
+      // Clean Footer URL Pill
+      ctx.fillStyle = "#2c1608";
+      ctx.beginPath();
+      ctx.roundRect(270, 1525, 540, 68, 34);
+      ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fffdf8";
+      ctx.font = "900 30px 'Courier New', Courier, monospace";
+      ctx.fillText("PoffoFamilyFestivus.com", 540, 1569);
+
+      const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+      return new File([blob], "poffo-festivus-story.png", { type: "image/png" });
+    }
+
+    // 1. Send to Group Chat (Shares Polaroid Image + Link)
     document.getElementById("shareChatBtn").addEventListener("click", async () => {
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Happy Festivus from the Poffos", text: shareText, url: shareUrl });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-      }
-      try {
-        await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-        showStatus("Copied card & link — paste into your group chat!");
-      } catch {
-        showStatus("Copy this link to share: " + shareUrl);
-      }
-    });
-
-    document.getElementById("shareIgBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("shareIgBtn");
+      const btn = document.getElementById("shareChatBtn");
       btn.disabled = true;
-      showStatus("Creating 1970s Story card...");
+      showStatus("Preparing Polaroid card...");
       try {
-        const canvas = document.createElement("canvas");
-        canvas.width = 1080;
-        canvas.height = 1920;
-        const ctx = canvas.getContext("2d");
-
-        // Wood-paneled 1970s basement background
-        const slatW = 108;
-        for (let x = 0; x < 1080; x += slatW) {
-          const g = ctx.createLinearGradient(x, 0, x + slatW, 0);
-          g.addColorStop(0, "#4a2611");
-          g.addColorStop(0.5, "#5c3117");
-          g.addColorStop(0.94, "#4a2611");
-          g.addColorStop(0.95, "#2c1608");
-          g.addColorStop(1, "#2c1608");
-          ctx.fillStyle = g;
-          ctx.fillRect(x, 0, slatW, 1920);
-        }
-
-        // Cream card container
-        ctx.fillStyle = "#fbf5e8";
-        ctx.strokeStyle = "#2c1608";
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.roundRect(70, 170, 940, 1580, 36);
-        ctx.fill();
-        ctx.stroke();
-
-        // Top Header Text
-        ctx.fillStyle = "#1e462d";
-        ctx.font = "900 32px Georgia, serif";
-        ctx.textAlign = "center";
-        ctx.fillText("✦ POFFO FAMILY ✦", 540, 275);
-
-        ctx.fillStyle = "#8f1d19";
-        ctx.font = "900 106px Georgia, serif";
-        ctx.fillText("FESTIVUS", 540, 385);
-
-        ctx.fillStyle = "#3d2414";
-        ctx.font = "700 26px 'Courier New', monospace";
-        ctx.fillText("DOWNERS GROVE, IL • EST. 1969", 540, 440);
-
-        // White Polaroid Card
-        ctx.save();
-        ctx.translate(540, 940);
-        ctx.rotate(-0.02);
-        ctx.fillStyle = "#fffdf9";
-        ctx.shadowColor = "rgba(36, 19, 8, 0.28)";
-        ctx.shadowBlur = 32;
-        ctx.shadowOffsetY = 14;
-        ctx.fillRect(-410, -420, 820, 860);
-        ctx.shadowColor = "transparent";
-        ctx.strokeStyle = "#d8c8aa";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(-410, -420, 820, 860);
-
-        // Draw Photo (cropped to hide bottom-left IG icon)
-        const img = document.getElementById("polaroidImg");
-        if (img && img.complete && img.naturalWidth > 0) {
-          const sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight * 0.86;
-          ctx.drawImage(img, sx, sy, sw, sh, -375, -385, 750, 490);
-        }
-
-        // Typewriter Greeting inside Polaroid
-        ctx.fillStyle = "#241308";
-        ctx.font = "700 29px 'Courier New', monospace";
-        ctx.fillText("May your grievances be short and", 0, 175);
-        ctx.fillText("your Feats of Strength undefeated.", 0, 218);
-
-        // Red Holiday Banner inside Polaroid
-        ctx.fillStyle = "#8f1d19";
-        ctx.beginPath();
-        ctx.roundRect(-345, 265, 690, 76, 12);
-        ctx.fill();
-        ctx.fillStyle = "#fffdf8";
-        ctx.font = "900 32px Georgia, serif";
-        ctx.fillText("✦ Happy Festivus from the Poffos ✦", 0, 314);
-        ctx.restore();
-
-        // Bottom Callout
-        ctx.fillStyle = "#3d2414";
-        ctx.font = "700 32px Georgia, serif";
-        ctx.fillText("Help bring a 7-foot bronze Randy Savage", 540, 1525);
-        ctx.fillText("to Downtown Downers Grove in 2027.", 540, 1572);
-
-        ctx.fillStyle = "#b84315";
-        ctx.font = "900 34px 'Courier New', monospace";
-        ctx.fillText(window.location.host || "MachoMonument.com", 540, 1665);
-
-        const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
-        const file = new File([blob], "poffo-festivus-story.png", { type: "image/png" });
-
+        const file = await buildGroupChatFile();
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
             title: "Happy Festivus from the Poffos",
-            text: shareText
+            text: `${shareText} ${shareUrl}`
+          });
+          shareStatus.textContent = "";
+          return;
+        }
+        if (navigator.share) {
+          await navigator.share({ title: "Happy Festivus from the Poffos", text: shareText, url: shareUrl });
+          shareStatus.textContent = "";
+          return;
+        }
+        await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+        showStatus("Copied card & link — paste into your group chat!");
+      } catch (err) {
+        if (!err || err.name !== "AbortError") {
+          try {
+            await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+            showStatus("Copied card & link — paste into your group chat!");
+          } catch {
+            showStatus("Copy link to share: " + shareUrl);
+          }
+        } else {
+          shareStatus.textContent = "";
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // 2. Post to IG Story (Shares 9:16 Story Card)
+    document.getElementById("shareIgBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("shareIgBtn");
+      btn.disabled = true;
+      showStatus("Creating Story card...");
+      try {
+        const file = await buildIgStoryFile();
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Happy Festivus from the Poffos"
           });
           showStatus("Ready for your IG Story!");
         } else {
           const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
+          a.href = URL.createObjectURL(file);
           a.download = "poffo-festivus-story.png";
           a.click();
           showStatus("Saved Story image — upload it to your IG Story!");
@@ -713,7 +865,7 @@
       }
     });
 
-    // 1. Rotating Single-Sentence Poffo Facts (4 items)
+    // 3. Rotating Single-Sentence Poffo Facts (4 items)
     const facts = [
       "Festivus doesn’t end until the head of household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January.",
       "Family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups in 1945, turning Feats of Strength into a regular Tuesday in Downers Grove.",
@@ -732,7 +884,7 @@
       }, 140);
     });
 
-    // 2. Aluminum Pole -> Bronze Statue Swap
+    // 4. Aluminum Pole -> Bronze Statue Swap
     const hero = document.getElementById("hero");
     const stage = document.getElementById("stage");
     const cap = document.getElementById("cap");
@@ -757,7 +909,7 @@
     swapBtn.addEventListener("click", toggleStatue);
     stage.addEventListener("click", toggleStatue);
 
-    // 3. Thermometer & Pledge Form
+    // 5. Thermometer & Pledge Form
     const raisedEl = document.getElementById("raised"), fillEl = document.getElementById("fill"), msgEl = document.getElementById("msg"), subBtn = document.getElementById("sub");
     let currentTotal = 0;
 
