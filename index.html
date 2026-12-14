@@ -204,7 +204,7 @@
       font-size: 1.4rem;
       font-weight: 800;
       line-height: 1.25;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       color: var(--text-main);
     }
 
@@ -509,16 +509,13 @@
       </div>
 
       <h1>Poffo Family Festivus.</h1>
-      <p class="subhead">Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.</p>
+      <p class="subhead">Before Frank Costanza had an aluminum pole, the feats of strength and the airing of the grievances, Downers Grove had the Poffo Family.</p>
     </div>
 
     <!-- BLOCK 2: ROTATING POFFO FAMILY FESTIVUS LORE (ONE AT A TIME) -->
     <section class="card">
       <div class="section-kicker">Downers Grove Roots</div>
       <h2>Poffo Family Festivus Lore</h2>
-      <p class="lore-intro">
-        Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.
-      </p>
 
       <div class="lore-spotlight" id="loreSpotlight">
         <div class="lore-tag" id="loreTag">Angelo Poffo &bull; Feats of Strength</div>
@@ -802,4 +799,25 @@
     const shareQuotes = [
       "I find tinsel distracting. Instead of gifts this year, I pledged to the Macho Man statue in Downers Grove: poffofamilyfestivus.com",
       "A Festivus donation has been made in your name to the Macho Monument Movement in Downers Grove: poffofamilyfestivus.com",
-      "Before Frank
+      "Before Frank Costanza had an aluminum pole, Downers Grove had the Poffos. Happy Festivus: poffofamilyfestivus.com",
+      "Festivus isn’t over until Downers Grove gets a 7-foot bronze Randy Savage at Main Street Station: poffofamilyfestivus.com"
+    ];
+
+    let quoteIndex = 0;
+    const sharePreview = document.getElementById("sharePreview");
+    const copyShareBtn = document.getElementById("copyShareBtn");
+
+    copyShareBtn.addEventListener("click", async () => {
+      const currentText = shareQuotes[quoteIndex];
+      try {
+        await navigator.clipboard.writeText(currentText);
+        copyShareBtn.textContent = "Copied! Click for Another Quote";
+      } catch {
+        copyShareBtn.textContent = "Next Festivus Quote";
+      }
+      quoteIndex = (quoteIndex + 1) % shareQuotes.length;
+      sharePreview.textContent = `“${shareQuotes[quoteIndex]}”`;
+    });
+  </script>
+</body>
+</html>
