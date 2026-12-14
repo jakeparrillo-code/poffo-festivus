@@ -67,9 +67,7 @@
 
     /* 1. Top Header & 3-Line Mobile Subhead */
     .header-sec {
-      margin-bottom: 0;
-      position: relative;
-      z-index: 2;
+      margin-bottom: 12px;
     }
     .logo-wrap {
       max-width: 390px;
@@ -88,7 +86,7 @@
       margin: 0 auto;
     }
 
-    /* 2. Full-Width Vintage Polaroid + Wiggle (Snug under 3-line subhead) */
+    /* 2. Full-Width Vintage Polaroid + Spring Wiggle */
     @keyframes polaroidWiggle {
       0%   { transform: rotate(-1.4deg) scale(1); }
       25%  { transform: rotate(1.6deg) scale(1.015); }
@@ -98,13 +96,11 @@
     }
     .polaroid-wrap {
       width: 100%;
-      max-width: 500px;
-      margin: 0 auto;
+      max-width: 470px;
+      margin: 12px auto 16px;
       transform: rotate(-1.4deg);
       transition: transform .25s ease;
       cursor: pointer;
-      position: relative;
-      z-index: 1;
     }
     .polaroid-wrap:hover,
     .polaroid-wrap:active {
@@ -112,12 +108,9 @@
     }
     .polaroid-display {
       width: 100%;
-      overflow: visible;
     }
     .polaroid-display img {
-      width: 114%;
-      max-width: none;
-      margin: -19% -7% -15%;
+      width: 100%;
       height: auto;
       display: block;
       filter: drop-shadow(0 8px 18px rgba(36, 19, 8, 0.24));
@@ -131,8 +124,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       column-gap: 9px;
-      position: relative;
-      z-index: 2;
     }
     .btn-share {
       display: inline-flex;
@@ -653,16 +644,12 @@
       ctx.restore();
     }
 
-    // Crops the transparent padding around the Polaroid PNG and draws it tight at (cx, cy)
+    // Draws the full poffo-festivus-card2.png directly onto the share canvas
     function drawPolaroidCard(ctx, cx, cy, targetW) {
       const img = document.getElementById("polaroidImg");
       if (img && img.complete && img.naturalWidth > 0) {
-        const sx = img.naturalWidth * 0.11;
-        const sy = img.naturalHeight * 0.15;
-        const sw = img.naturalWidth * 0.78;
-        const sh = img.naturalHeight * 0.695;
-        const targetH = targetW * (sh / sw);
-        ctx.drawImage(img, sx, sy, sw, sh, cx - targetW / 2, cy - targetH / 2, targetW, targetH);
+        const targetH = targetW * (img.naturalHeight / img.naturalWidth);
+        ctx.drawImage(img, cx - targetW / 2, cy - targetH / 2, targetW, targetH);
       }
     }
 
