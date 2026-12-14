@@ -3,84 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Poffo Family Festivus | Macho Monument Movement</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233e2212'/%3E%3Crect x='29' y='10' width='6' height='42' rx='2' fill='%23cbd5e1'/%3E%3Crect x='16' y='50' width='32' height='5' rx='2.5' fill='%23d97706'/%3E%3C/svg%3E" />
+  <title>Season's Greetings &amp; Happy Festivus — The Poffo Family</title>
+  <meta name="description" content="Happy Festivus from the Poffo Family in Downers Grove, Illinois. No tinsel. Just iron, grievances, and a 7-foot bronze statue in 2027." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c1d18'/%3E%3Crect x='29' y='10' width='6' height='42' rx='2' fill='%23e2e8f0'/%3E%3Crect x='16' y='50' width='32' height='5' rx='2.5' fill='%23c59b27'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --wood-dark: #2c1608;
-      --wood-mid: #4a2611;
-      --wood-light: #5c3117;
-      --cream: #fbf5e8;
-      --cream-alt: #f3e7cf;
-      --harvest: #d97706;
-      --burnt: #b84315;
-      --avocado: #4d6b3c;
-      --ink: #241308;
-      --body: #3d2414;
-      --muted: #6e4a32;
-      --line: #d6c29f;
+      --bg-velvet: #591614;
+      --bg-velvet-dark: #3b0d0b;
+      --card-paper: #fcf7eb;
+      --card-inner: #f5ebd6;
+      --holly-red: #8f1d19;
+      --pine-green: #1e462d;
+      --foil-gold: #b88928;
+      --foil-gold-light: #dfbe6f;
+      --ink: #23140c;
+      --body: #3d271a;
+      --muted: #6e523f;
+      --line: #d4c09a;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       line-height: 1.55;
-      padding: 26px 14px 48px;
-      background-color: var(--wood-mid);
+      padding: 28px 14px 52px;
+      /* 1970s Holiday Card Envelope / Velvet Tablecloth Backdrop */
+      background-color: var(--bg-velvet);
       background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 224, 150, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(0, 0, 0, 0.35) 0%, transparent 55%),
         repeating-linear-gradient(
-          90deg,
-          var(--wood-mid) 0px,
-          var(--wood-light) 26px,
-          var(--wood-mid) 52px,
-          var(--wood-dark) 52px,
-          var(--wood-dark) 55px
+          45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 6px
         );
     }
-    .panel-card {
+
+    /* Outer Vintage Printed Card */
+    .holiday-card {
       max-width: 540px;
       margin: 0 auto;
-      background: var(--cream);
-      border: 4px solid var(--wood-dark);
-      border-radius: 18px;
-      padding: 28px 20px 32px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, .55), inset 0 0 0 2px #e8d8b9;
+      background: var(--card-paper);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.55),
+        0 2px 6px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    /* 1970s Embossed Gold-Foil Inner Border */
+    .foil-frame {
+      border: 3px double var(--foil-gold);
+      border-radius: 6px;
+      padding: 26px 20px 30px;
       text-align: center;
+      position: relative;
+      background:
+        radial-gradient(circle at top center, rgba(223, 190, 111, 0.14) 0%, transparent 55%),
+        var(--card-paper);
     }
 
-    /* 1. Top Header */
-    .header-sec {
-      margin-bottom: 20px;
+    /* Corner Ornaments */
+    .corner {
+      position: absolute;
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      color: var(--foil-gold);
+      line-height: 1;
+      user-select: none;
     }
-    h1 {
+    .tl { top: 8px; left: 10px; }
+    .tr { top: 8px; right: 10px; }
+    .bl { bottom: 8px; left: 10px; }
+    .br { bottom: 8px; right: 10px; }
+
+    /* Top Card Banner */
+    .card-kicker {
+      display: inline-block;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: -.01em;
-      line-height: 1.12;
-      margin-bottom: 10px;
-      color: var(--ink);
-    }
-    .sub {
-      font-size: .98rem;
-      color: var(--body);
-      max-width: 470px;
-      margin: 0 auto;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pine-green);
+      border-top: 1px solid var(--foil-gold);
+      border-bottom: 1px solid var(--foil-gold);
+      padding: 4px 14px;
+      margin-bottom: 18px;
     }
 
-    /* 2. Vintage Polaroid */
+    /* Vintage Polaroid Snapshot */
     .polaroid-wrap {
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       max-width: 420px;
     }
     .polaroid {
-      background: #fffdf9;
+      background: #fffefb;
       padding: 12px 12px 16px;
-      border: 1px solid #d8c8aa;
-      border-radius: 4px;
-      box-shadow: 0 8px 20px rgba(36, 19, 8, .22), 0 2px 4px rgba(36, 19, 8, .12);
-      transform: rotate(-1.1deg);
-      transition: transform .25s ease;
+      border: 1px solid #d5c4a3;
+      border-radius: 3px;
+      box-shadow: 0 8px 20px rgba(35, 20, 12, 0.2), 0 2px 4px rgba(35, 20, 12, 0.1);
+      transform: rotate(-1.2deg);
+      transition: transform 0.25s ease;
     }
     .polaroid:hover {
       transform: rotate(0deg);
@@ -89,8 +118,8 @@
       width: 100%;
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      border: 1px solid #cfc0a3;
-      background: #2b2118;
+      border: 1px solid #cbb996;
+      background: #231810;
     }
     .photo-crop img {
       width: 100%;
@@ -98,298 +127,312 @@
       object-fit: cover;
       object-position: center 12%;
       display: block;
-      filter: sepia(.14) contrast(1.06);
+      filter: sepia(0.16) contrast(1.06);
     }
     .polaroid-cap {
-      margin-top: 11px;
+      margin-top: 10px;
       font-family: "Courier New", Courier, monospace;
-      font-size: .84rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--body);
-      letter-spacing: .01em;
+      color: var(--muted);
     }
 
-    /* 3. Lore Section (Right below photo) */
+    /* Card Greeting & Funny Family Note */
+    .greeting-sec {
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.25rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--holly-red);
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .sig {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--pine-green);
+      margin-bottom: 14px;
+    }
+    .family-note {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.02rem;
+      color: var(--body);
+      max-width: 445px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Divider */
+    .ornament-divider {
+      margin: 22px 0;
+      color: var(--foil-gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.35em;
+      user-select: none;
+    }
+
+    /* Poffo Family Festivus Lore */
     .lore-sec {
-      margin: 24px 0 28px;
-      padding: 22px 0;
-      border-top: 2px dashed var(--line);
-      border-bottom: 2px dashed var(--line);
+      margin-bottom: 26px;
     }
     .lore-label {
-      font-size: .82rem;
-      font-weight: 900;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.84rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: .09em;
-      color: var(--burnt);
+      letter-spacing: 0.12em;
+      color: var(--holly-red);
       margin-bottom: 10px;
     }
     .fact-box {
-      background: var(--cream-alt);
-      border: 2px solid var(--line);
-      border-left: 5px solid var(--avocado);
-      border-radius: 10px;
+      background: var(--card-inner);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--pine-green);
+      border-right: 4px solid var(--pine-green);
+      border-radius: 8px;
       padding: 18px 18px;
       margin-bottom: 14px;
-      min-height: 94px;
+      min-height: 96px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: .98rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
       color: var(--ink);
-      transition: opacity .15s ease;
+      transition: opacity 0.15s ease;
     }
-    .fact-box.fade { opacity: .25; }
+    .fact-box.fade { opacity: 0.25; }
     .btn-fact {
       padding: 10px 20px;
-      border-radius: 8px;
-      border: 2px solid var(--wood-dark);
-      background: #fff;
-      color: var(--ink);
-      font-size: .88rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-fact:hover { background: var(--cream-alt); }
-
-    /* 4. Visual Swap: Aluminum Pole -> Bronze Statue (Below Lore) */
-    .hero-sec {
-      margin-bottom: 28px;
-      padding-bottom: 26px;
-      border-bottom: 2px dashed var(--line);
-    }
-    .stage {
-      position: relative;
-      height: 224px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      margin-bottom: 14px;
-      background: radial-gradient(circle at bottom, #ead9b7 0%, var(--cream) 72%);
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .pole-svg,
-    .statue-svg {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transition: opacity .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
-      pointer-events: none;
-    }
-    .pole-svg {
-      width: 120px;
-      height: 192px;
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
-    }
-    .statue-svg {
-      width: 170px;
-      height: 208px;
-      opacity: 0;
-      transform: translateX(-50%) scale(.9);
-      filter: drop-shadow(0 8px 12px rgba(36, 19, 8, .3));
-    }
-    .upgraded .pole-svg {
-      opacity: 0;
-      transform: translateX(-50%) scale(.9);
-    }
-    .upgraded .statue-svg {
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
-    }
-
-    .cap { font-size: .96rem; font-weight: 700; color: var(--body); min-height: 3.4em; max-width: 440px; margin: 0 auto 14px; }
-    .upgraded .cap { color: var(--burnt); }
-    .cap-sub { display: block; margin-top: 6px; font-weight: 500; color: var(--body); }
-    .btn-swap {
-      padding: 12px 24px;
       border-radius: 999px;
-      border: 2px solid var(--wood-dark);
-      background: var(--harvest);
-      color: #fff;
-      font-size: .9rem;
-      font-weight: 900;
-      letter-spacing: .04em;
-      text-transform: uppercase;
+      border: 2px solid var(--pine-green);
+      background: #fffdf8;
+      color: var(--pine-green);
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      box-shadow: 0 3px 0 var(--wood-dark);
-      transition: transform .1s ease, background .2s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .btn-swap:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-dark); }
-    .upgraded .btn-swap { background: var(--wood-mid); }
+    .btn-fact:hover {
+      background: var(--pine-green);
+      color: #fff;
+    }
 
-    /* 5. Pledge Form */
-    .pledge-sec { text-align: left; }
-    .pledge-sec h2 {
+    /* Inside Card Insert: Pledge Form */
+    .pledge-insert {
+      background: #fffdf8;
+      border: 2px solid var(--foil-gold);
+      border-radius: 10px;
+      padding: 22px 18px;
+      text-align: left;
+      box-shadow: inset 0 0 0 1px #efe3c8;
+    }
+    .pledge-insert h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.42rem;
+      font-size: 1.36rem;
       font-weight: 900;
       text-align: center;
       line-height: 1.25;
+      color: var(--holly-red);
       margin-bottom: 6px;
-      color: var(--ink);
     }
-    .pledge-sub { font-size: .9rem; color: var(--muted); text-align: center; margin-bottom: 18px; font-weight: 600; }
-    .thermo { background: var(--cream-alt); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
-    .thermo-top { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: .9rem; }
-    .raised { font-weight: 900; color: var(--burnt); }
+    .pledge-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .thermo {
+      background: var(--card-inner);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .thermo-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 0.88rem;
+    }
+    .raised { font-weight: 900; color: var(--holly-red); }
     .goal { color: var(--muted); font-weight: 700; }
-    .track { height: 12px; background: #dfd0b4; border-radius: 999px; overflow: hidden; border: 1px solid #c7b28e; }
-    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--burnt), var(--harvest)); transition: width .8s ease; }
-    .field { margin-bottom: 12px; }
-    label { display: block; font-size: .78rem; font-weight: 800; color: var(--body); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
-    input { width: 100%; padding: 11px 13px; border-radius: 8px; border: 2px solid #c7b28e; background: #fffdf8; color: var(--ink); font-size: 1rem; }
-    input:focus { outline: none; border-color: var(--burnt); }
+    .track {
+      height: 11px;
+      background: #dfd0b2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pine-green), var(--foil-gold));
+      transition: width 0.8s ease;
+    }
+    .field { margin-bottom: 11px; }
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--body);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid #c7b28e;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--holly-red);
+    }
     .amt-wrap { position: relative; }
-    .prefix { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 800; }
-    .amt-wrap input { padding-left: 26px; }
+    .prefix {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .amt-wrap input { padding-left: 25px; }
     .btn-main {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       margin-top: 6px;
-      border: 2px solid var(--wood-dark);
-      border-radius: 10px;
-      background: linear-gradient(180deg, #d96b27, var(--burnt));
+      border: 2px solid #59110e;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #a8241f, var(--holly-red));
       color: #fff;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
-      letter-spacing: .02em;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: 0 3px 0 var(--wood-dark);
+      box-shadow: 0 3px 0 #59110e;
     }
-    .btn-main:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-dark); }
-    .btn-main:disabled { opacity: .65; cursor: not-allowed; }
-    .msg { margin-top: 12px; font-size: .92rem; font-weight: 800; text-align: center; min-height: 1.3em; }
-    .ok { color: var(--avocado); }
-    .err { color: #b91c1c; }
+    .btn-main:active { transform: translateY(2px); box-shadow: 0 1px 0 #59110e; }
+    .btn-main:disabled { opacity: 0.65; cursor: not-allowed; }
+    .msg {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: center;
+      min-height: 1.3em;
+    }
+    .ok { color: var(--pine-green); }
+    .err { color: var(--holly-red); }
 
     /* Footer */
-    footer { margin-top: 32px; padding-top: 18px; border-top: 2px dashed var(--line); font-size: .84rem; color: var(--muted); }
-    footer a { color: var(--burnt); font-weight: 700; margin: 0 8px; }
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--holly-red);
+      font-weight: 700;
+      margin: 0 8px;
+    }
   </style>
 </head>
 <body>
-  <main class="panel-card">
-    <!-- 1. TOP HEADER -->
-    <header class="header-sec">
-      <h1>Poffo Family Festivus</h1>
-      <p class="sub">Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.</p>
-    </header>
+  <main class="holiday-card">
+    <div class="foil-frame">
+      <span class="corner tl">&#10022;</span>
+      <span class="corner tr">&#10022;</span>
+      <span class="corner bl">&#10022;</span>
+      <span class="corner br">&#10022;</span>
 
-    <!-- 2. VINTAGE POLAROID -->
-    <figure class="polaroid-wrap">
-      <div class="polaroid">
-        <div class="photo-crop">
-          <img src="macho-festivus.jpg" alt="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
+      <!-- TOP CARD STAMP -->
+      <div class="card-kicker">Season&rsquo;s Greetings &bull; Downers Grove, Illinois</div>
+
+      <!-- 1. POLAROID PHOTO -->
+      <figure class="polaroid-wrap">
+        <div class="polaroid">
+          <div class="photo-crop">
+            <img src="macho-festivus.jpg" alt="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
+          </div>
+          <figcaption class="polaroid-cap">Warmest Wishes &amp; Iron Dumbbells &bull; 60515</figcaption>
         </div>
-        <figcaption class="polaroid-cap">Feats of Strength &bull; Angelo &amp; Randy Poffo, Downers Grove, IL</figcaption>
-      </div>
-    </figure>
+      </figure>
 
-    <!-- 3. LORE SECTION (RIGHT BELOW PHOTO) -->
-    <section class="lore-sec">
-      <div class="lore-label">Poffo Family Festivus Lore</div>
-      <div class="fact-box" id="factBox"></div>
-      <button type="button" class="btn-fact" id="factBtn">What else happened?</button>
-    </section>
+      <!-- 2. GREETING & FUNNY FAMILY MESSAGE -->
+      <header class="greeting-sec">
+        <h1>Happy Festivus.</h1>
+        <div class="sig">The Poffo Family</div>
+        <p class="family-note">
+          From our wood-paneled Downers Grove basement to yours: we skipped the fruitcake, threw the tinsel in the trash, and went straight to 6,033 sit-ups. Instead of a sweater that doesn&rsquo;t fit, help us put a 7-foot bronze Randy Savage outside the Main Street Train Station in 2027. <em>Oh yeah.</em>
+        </p>
+      </header>
 
-    <!-- 4. VISUAL SWAP (BELOW LORE) -->
-    <section class="hero-sec" id="hero">
-      <div class="stage" id="stage" title="Click to toggle pole and bronze statue">
-        <!-- Aluminum Festivus Pole -->
-        <svg class="pole-svg" viewBox="0 0 120 195" xmlns="http://www.w3.org/2000/svg" aria-label="Unadorned Aluminum Festivus Pole">
-          <defs>
-            <linearGradient id="alumShaft" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#475569"/>
-              <stop offset="30%" stop-color="#cbd5e1"/>
-              <stop offset="52%" stop-color="#ffffff"/>
-              <stop offset="78%" stop-color="#94a3b8"/>
-              <stop offset="100%" stop-color="#334155"/>
-            </linearGradient>
-            <linearGradient id="alumBase" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#94a3b8"/>
-              <stop offset="100%" stop-color="#475569"/>
-            </linearGradient>
-          </defs>
-          <rect x="53" y="10" width="14" height="8" rx="4" fill="url(#alumShaft)"/>
-          <rect x="54" y="18" width="12" height="162" fill="url(#alumShaft)"/>
-          <rect x="12" y="180" width="96" height="14" rx="4" fill="url(#alumBase)"/>
-        </svg>
+      <div class="ornament-divider">&#10052; &#10022; &#10052;</div>
 
-        <!-- Cast-Bronze Macho Man Statue -->
-        <svg class="statue-svg" viewBox="0 0 170 212" xmlns="http://www.w3.org/2000/svg" aria-label="Cast-Bronze Randy Savage Statue">
-          <defs>
-            <linearGradient id="bronzeBody" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#c48a3f"/>
-              <stop offset="45%" stop-color="#7c5222"/>
-              <stop offset="100%" stop-color="#3e2710"/>
-            </linearGradient>
-            <linearGradient id="bronzeHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#5c3a16"/>
-              <stop offset="50%" stop-color="#d8a258"/>
-              <stop offset="100%" stop-color="#4a2e11"/>
-            </linearGradient>
-            <linearGradient id="bronzePlinth" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#9e6b2b"/>
-              <stop offset="100%" stop-color="#4a2e11"/>
-            </linearGradient>
-          </defs>
-          <path d="M62 12 L65 12 L67 24 L69 52 L60 55 L58 24 Z" fill="url(#bronzeHighlight)"/>
-          <circle cx="63.5" cy="11" r="2.2" fill="#d8a258"/>
-          <path d="M58 52 C38 56, 30 74, 38 86 C45 92, 54 84, 62 84 L48 166 L118 176 L104 72 C108 62, 98 52, 86 52 Z" fill="url(#bronzeBody)"/>
-          <path d="M72 44 C72 34, 90 34, 91 45 C92 52, 88 58, 82 58 C75 58, 72 52, 72 44 Z" fill="url(#bronzeHighlight)"/>
-          <path d="M71 41 C66 46, 65 54, 69 58 C73 56, 74 50, 74 44 Z" fill="#3e2710"/>
-          <path d="M66 56 L92 58 L95 94 L68 94 Z" fill="url(#bronzeHighlight)"/>
-          <path d="M92 60 L108 82 L98 94 L88 86" fill="url(#bronzeBody)" stroke="#3e2710" stroke-width="1.5"/>
-          <path d="M68 94 L95 94 L93 110 L69 110 Z" fill="#5c3a16"/>
-          <path d="M69 110 L81 110 L74 146 L67 184 L55 184 L62 144 Z" fill="url(#bronzeHighlight)"/>
-          <path d="M82 110 L94 110 L106 142 L102 174 L90 174 L92 145 Z" fill="url(#bronzeBody)"/>
-          <path d="M53 184 L74 184 L75 190 L51 190 Z" fill="#3e2710"/>
-          <path d="M88 174 L109 174 L110 180 L87 180 Z" fill="#3e2710"/>
-          <polygon points="24,190 146,190 154,198 16,198" fill="url(#bronzePlinth)"/>
-          <rect x="20" y="198" width="130" height="12" rx="2" fill="#3e2710"/>
-        </svg>
-      </div>
-      <div class="cap" id="cap">An unadorned aluminum pole. High strength-to-weight ratio.</div>
-      <button type="button" class="btn-swap" id="swapBtn">Upgrade to Bronze</button>
-    </section>
+      <!-- 3. POFFO FAMILY FESTIVUS LORE -->
+      <section class="lore-sec">
+        <div class="lore-label">Poffo Family Festivus Lore</div>
+        <div class="fact-box" id="factBox"></div>
+        <button type="button" class="btn-fact" id="factBtn">What else happened?</button>
+      </section>
 
-    <!-- 5. PLEDGE FORM -->
-    <section class="pledge-sec">
-      <h2>Pledge to fund the Macho Monument as Your Festivus Miracle.</h2>
-      <p class="pledge-sub">This is a pledge only. No donations are collected today.</p>
-      <div class="thermo">
-        <div class="thermo-top"><span class="raised" id="raised">$0 pledged</span><span class="goal">Goal: $50,000.00</span></div>
-        <div class="track"><div class="fill" id="fill"></div></div>
-      </div>
-      <form id="form">
-        <div class="field"><label for="name">Your Name</label><input id="name" type="text" required /></div>
-        <div class="field"><label for="email">Email Address</label><input id="email" type="email" required /></div>
-        <div class="field"><label for="amt">Festivus Pledge Amount</label><div class="amt-wrap"><span class="prefix">$</span><input id="amt" type="number" min="1" step="any" required /></div></div>
-        <button type="submit" class="btn-main" id="sub">Pledge Festivus Support</button>
-        <div class="msg" id="msg"></div>
-      </form>
-    </section>
+      <!-- 4. PLEDGE INSERT -->
+      <section class="pledge-insert">
+        <h2>Pledge to fund the Macho Monument as Your Festivus Miracle.</h2>
+        <p class="pledge-sub">This is a pledge only. No donations are collected today.</p>
+        <div class="thermo">
+          <div class="thermo-top">
+            <span class="raised" id="raised">$0 pledged</span>
+            <span class="goal">Goal: $50,000.00</span>
+          </div>
+          <div class="track"><div class="fill" id="fill"></div></div>
+        </div>
+        <form id="form">
+          <div class="field"><label for="name">Your Name</label><input id="name" type="text" required /></div>
+          <div class="field"><label for="email">Email Address</label><input id="email" type="email" required /></div>
+          <div class="field">
+            <label for="amt">Festivus Pledge Amount</label>
+            <div class="amt-wrap"><span class="prefix">$</span><input id="amt" type="number" min="1" step="any" required /></div>
+          </div>
+          <button type="submit" class="btn-main" id="sub">Pledge Festivus Support</button>
+          <div class="msg" id="msg"></div>
+        </form>
+      </section>
 
-    <footer>
-      <p>A Festivus project from the <strong>Macho Monument Movement</strong><br />in Downers Grove, IL.</p>
-      <p style="margin-top:8px"><a href="https://machomonument.com">MachoMonument.com</a><a href="https://alldownerswantsforchristmas.com">AllDownersWantsForChristmas.com</a></p>
-    </footer>
+      <footer>
+        <p>A Festivus card from the <strong>Macho Monument Movement</strong><br />in Downers Grove, IL.</p>
+        <p style="margin-top:8px">
+          <a href="https://machomonument.com">MachoMonument.com</a>
+          <a href="https://alldownerswantsforchristmas.com">AllDownersWantsForChristmas.com</a>
+        </p>
+      </footer>
+    </div>
   </main>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsf7BZYBWoM6as5p8yqTAcpg6CFnVeBSRLZInAY2ikSxvj-Yma7GHU5_ahzEdH4y4/exec";
     const GOAL = 50000;
 
-    // 1. Rotating Single-Sentence Poffo Facts (4 items)
+    // 1. Rotating Poffo Family Festivus Lore
     const facts = [
       "Festivus doesn’t end until the head of household is pinned. In the Poffo house, that meant Festivus occasionally lasted until mid-January.",
       "Family patriarch Angelo Poffo set a world record with 6,033 consecutive sit-ups in 1945, turning Feats of Strength into a regular Tuesday in Downers Grove.",
       "Frank Costanza kept an aluminum pole in the crawlspace because he found tinsel distracting; Angelo Poffo filled his Downers Grove basement with iron plates for the exact same reason.",
-      "A Festivus miracle in Downers Grove doesn’t require a much.  Just 7 feet of cast-bronze Randy Savage outside Main Street Station in 2027."
+      "A Festivus miracle in Downers Grove doesn’t require much. Just 7 feet of cast-bronze Randy Savage outside Main Street Station in 2027."
     ];
     let fi = 0;
     const factBox = document.getElementById("factBox");
@@ -403,33 +446,11 @@
       }, 140);
     });
 
-    // 2. Aluminum Pole -> Bronze Statue Swap
-    const hero = document.getElementById("hero");
-    const stage = document.getElementById("stage");
-    const cap = document.getElementById("cap");
-    const swapBtn = document.getElementById("swapBtn");
-    const audio = new Audio("oh-yeah.mp3");
-    let upgraded = false;
-
-    function toggleStatue() {
-      upgraded = !upgraded;
-      hero.classList.toggle("upgraded", upgraded);
-      if (upgraded) {
-        cap.innerHTML = 'Help Downers Grove build a 7-foot bronze Randy Savage at Main Street Station in 2027.<span class="cap-sub">If you find tinsel distracting, pledge your support below.</span>';
-        swapBtn.textContent = "Back to Aluminum";
-        audio.currentTime = 0;
-        audio.play().catch(() => {});
-      } else {
-        cap.textContent = "An unadorned aluminum pole. High strength-to-weight ratio.";
-        swapBtn.textContent = "Upgrade to Bronze";
-      }
-    }
-
-    swapBtn.addEventListener("click", toggleStatue);
-    stage.addEventListener("click", toggleStatue);
-
-    // 3. Thermometer & Pledge Form
-    const raisedEl = document.getElementById("raised"), fillEl = document.getElementById("fill"), msgEl = document.getElementById("msg"), subBtn = document.getElementById("sub");
+    // 2. Live Thermometer & Pledge Form
+    const raisedEl = document.getElementById("raised");
+    const fillEl = document.getElementById("fill");
+    const msgEl = document.getElementById("msg");
+    const subBtn = document.getElementById("sub");
     let currentTotal = 0;
 
     function setThermo(total) {
