@@ -9,6 +9,7 @@
   <meta property="og:description" content="No tinsel. Just bronze civic pride in Downers Grove." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://poffofamilyfestivus.com/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='29' y='10' width='6' height='42' rx='2' fill='%23cbd5e1'/%3E%3Crect x='30' y='10' width='2' height='42' fill='%23ffffff'/%3E%3Crect x='16' y='50' width='32' height='5' rx='2.5' fill='%2394a3b8'/%3E%3C/svg%3E" />
 
   <style>
     :root {
@@ -467,10 +468,11 @@
     /* Footer */
     footer {
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       border-top: 1px solid var(--border);
       padding-top: 20px;
+      line-height: 1.5;
     }
 
     footer a {
@@ -484,7 +486,7 @@
     }
 
     .footer-links {
-      margin-top: 8px;
+      margin-top: 10px;
       display: flex;
       justify-content: center;
       gap: 16px;
@@ -598,7 +600,7 @@
 
     <!-- FOOTER -->
     <footer>
-      <p>A Festivus project from the <strong>Macho Monument Movement</strong> in Downers Grove, IL.</p>
+      <p>A Festivus project from the <strong>Macho Monument Movement</strong><br />in Downers Grove, IL.</p>
       <div class="footer-links">
         <a href="https://machomonument.com" target="_blank" rel="noopener">MachoMonument.com</a>
         <a href="https://alldownerswantsforchristmas.com" target="_blank" rel="noopener">AllDownersWantsForChristmas.com</a>
@@ -800,25 +802,4 @@
     const shareQuotes = [
       "I find tinsel distracting. Instead of gifts this year, I pledged to the Macho Man statue in Downers Grove: poffofamilyfestivus.com",
       "A Festivus donation has been made in your name to the Macho Monument Movement in Downers Grove: poffofamilyfestivus.com",
-      "Before Frank Costanza had an aluminum pole, Downers Grove had the Poffos. Happy Festivus: poffofamilyfestivus.com",
-      "Festivus isn’t over until Downers Grove gets a 7-foot bronze Randy Savage at Main Street Station: poffofamilyfestivus.com"
-    ];
-
-    let quoteIndex = 0;
-    const sharePreview = document.getElementById("sharePreview");
-    const copyShareBtn = document.getElementById("copyShareBtn");
-
-    copyShareBtn.addEventListener("click", async () => {
-      const currentText = shareQuotes[quoteIndex];
-      try {
-        await navigator.clipboard.writeText(currentText);
-        copyShareBtn.textContent = "Copied! Click for Another Quote";
-      } catch {
-        copyShareBtn.textContent = "Next Festivus Quote";
-      }
-      quoteIndex = (quoteIndex + 1) % shareQuotes.length;
-      sharePreview.textContent = `“${shareQuotes[quoteIndex]}”`;
-    });
-  </script>
-</body>
-</html>
+      "Before Frank
