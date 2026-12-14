@@ -12,12 +12,12 @@
   <meta property="og:title" content="Happy Festivus from the Poffos" />
   <meta property="og:description" content="May your grievances be short and your Feats of Strength undefeated. Help us build a 7-foot bronze &ldquo;Macho Man&rdquo; Randy Savage statue at the Downers Grove Main Street Train Station in 2027." />
   <meta property="og:url" content="https://poffofamilyfestivus.com/" />
-  <meta property="og:image" content="https://poffofamilyfestivus.com/macho-festivus.jpg" />
-  <meta property="og:image:alt" content="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
+  <meta property="og:image" content="https://poffofamilyfestivus.com/poffo-festivus-card.png" />
+  <meta property="og:image:alt" content="Poffo Family Festivus Polaroid Card - Angelo Poffo and young Randy Poffo lifting weights" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Happy Festivus from the Poffos" />
   <meta name="twitter:description" content="May your grievances be short and your Feats of Strength undefeated. Happy Festivus from the Poffos." />
-  <meta name="twitter:image" content="https://poffofamilyfestivus.com/macho-festivus.jpg" />
+  <meta name="twitter:image" content="https://poffofamilyfestivus.com/poffo-festivus-card.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233e2212'/%3E%3Crect x='29' y='10' width='6' height='42' rx='2' fill='%23cbd5e1'/%3E%3Crect x='16' y='50' width='32' height='5' rx='2.5' fill='%23d97706'/%3E%3C/svg%3E" />
   <style>
@@ -67,7 +67,7 @@
 
     /* 1. Top Header & Responsive Retro Logo */
     .header-sec {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .logo-wrap {
       max-width: 390px;
@@ -85,64 +85,24 @@
       margin: 0 auto;
     }
 
-    /* 2. Vintage Polaroid with Single-Line Mobile Signature */
+    /* 2. Vintage Polaroid Container */
     .polaroid-wrap {
       margin: 0 auto 12px;
       max-width: 420px;
-    }
-    .polaroid {
-      background: #fffdf9;
-      padding: 12px 14px 18px;
-      border: 1px solid #d8c8aa;
-      border-radius: 4px;
-      box-shadow: 0 8px 20px rgba(36, 19, 8, .22), 0 2px 4px rgba(36, 19, 8, .12);
-      transform: rotate(-1.1deg);
+      transform: rotate(-1.2deg);
       transition: transform .25s ease;
     }
-    .polaroid:hover {
+    .polaroid-wrap:hover {
       transform: rotate(0deg);
     }
-    .photo-crop {
+    .polaroid-display img {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      border: 1px solid #cfc0a3;
-      background: #2b2118;
-    }
-    .photo-crop img {
-      width: 100%;
-      height: 116%;
-      object-fit: cover;
-      object-position: center 12%;
+      height: auto;
       display: block;
-      filter: sepia(.14) contrast(1.06);
-    }
-    .polaroid-cap {
-      margin-top: 12px;
-      font-family: "Courier New", Courier, "Lucida Console", monospace;
-      font-size: .86rem;
-      font-weight: 700;
-      line-height: 1.45;
-      color: var(--ink);
-      letter-spacing: -.01em;
-    }
-    .polaroid-cap .sig {
-      display: inline-block;
-      margin-top: 9px;
-      padding: 5px 11px;
-      background: var(--holly);
-      color: #fffdf8;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(.76rem, 3.6vw, .98rem);
-      font-weight: 900;
-      letter-spacing: .01em;
-      border-radius: 4px;
-      box-shadow: 0 2px 0 var(--wood-dark);
-      white-space: nowrap;
-      max-width: 100%;
+      filter: drop-shadow(0 10px 24px rgba(36, 19, 8, 0.22));
     }
 
-    /* Share Card Bar (Tightened, no dead gap underneath) */
+    /* Share Card Bar */
     .share-bar {
       max-width: 420px;
       margin: 0 auto 14px;
@@ -437,16 +397,10 @@
       <p class="sub">Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.</p>
     </header>
 
-    <!-- 2. VINTAGE POLAROID -->
+    <!-- 2. VINTAGE POLAROID CARD -->
     <figure class="polaroid-wrap">
-      <div class="polaroid">
-        <div class="photo-crop">
-          <img id="polaroidImg" src="macho-festivus.jpg" alt="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
-        </div>
-        <figcaption class="polaroid-cap">
-          May your grievances be short and your Feats of Strength undefeated.<br />
-          <span class="sig">&#10022; Happy Festivus from the Poffos &#10022;</span>
-        </figcaption>
+      <div class="polaroid-display">
+        <img id="polaroidImg" src="poffo-festivus-card.png" alt="Aged Poffo Family Festivus Polaroid Card with Angelo Poffo and young Randy Poffo lifting weights" />
       </div>
     </figure>
 
@@ -675,61 +629,12 @@
       ctx.restore();
     }
 
-    // Draws the Polaroid card centered at (cx, cy) with natural 16:10 photo proportions
-    function drawPolaroid(ctx, cx, cy, scale) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-0.018);
-      ctx.scale(scale, scale);
-
-      ctx.fillStyle = "#fffdf9";
-      ctx.shadowColor = "rgba(36, 19, 8, 0.30)";
-      ctx.shadowBlur = 32;
-      ctx.shadowOffsetY = 14;
-      ctx.fillRect(-410, -405, 820, 810);
-      ctx.shadowColor = "transparent";
-      ctx.strokeStyle = "#d8c8aa";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(-410, -405, 820, 810);
-
+    // Draws the full Polaroid card image into the canvas
+    function drawPolaroidCard(ctx, cx, cy, w, h) {
       const img = document.getElementById("polaroidImg");
-      const frameW = 750, frameH = 468;
-      ctx.fillStyle = "#2b2118";
-      ctx.fillRect(-375, -370, frameW, frameH);
-
       if (img && img.complete && img.naturalWidth > 0) {
-        const cropH = img.naturalHeight * 0.86;
-        const srcRatio = img.naturalWidth / cropH;
-        const dstRatio = frameW / frameH;
-        let sx = 0, sy = 0, sw = img.naturalWidth, sh = cropH;
-        if (srcRatio > dstRatio) {
-          sw = cropH * dstRatio;
-          sx = (img.naturalWidth - sw) / 2;
-        } else {
-          sh = img.naturalWidth / dstRatio;
-        }
-        ctx.drawImage(img, sx, sy, sw, sh, -375, -370, frameW, frameH);
+        ctx.drawImage(img, cx - w / 2, cy - h / 2, w, h);
       }
-
-      ctx.strokeStyle = "#cfc0a3";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(-375, -370, frameW, frameH);
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#241308";
-      ctx.font = "700 28px 'Courier New', Courier, monospace";
-      ctx.fillText("May your grievances be short and", 0, 158);
-      ctx.fillText("your Feats of Strength undefeated.", 0, 198);
-
-      ctx.fillStyle = "#8f1d19";
-      ctx.beginPath();
-      ctx.roundRect(-345, 245, 690, 74, 12);
-      ctx.fill();
-      ctx.fillStyle = "#fffdf8";
-      ctx.font = "900 32px Georgia, 'Times New Roman', serif";
-      ctx.fillText("✦ Happy Festivus from the Poffos ✦", 0, 293);
-
-      ctx.restore();
     }
 
     async function buildGroupChatFile() {
@@ -744,7 +649,7 @@
       ctx.lineWidth = 18;
       ctx.strokeRect(9, 9, 1062, 1062);
 
-      drawPolaroid(ctx, 540, 515, 1.12);
+      drawPolaroidCard(ctx, 540, 520, 840, 1000);
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#b84315";
@@ -782,7 +687,7 @@
       ctx.stroke();
 
       drawStitchedCrest(ctx, 540, 425, 0.98);
-      drawPolaroid(ctx, 540, 1030, 1.0);
+      drawPolaroidCard(ctx, 540, 1025, 840, 1000);
 
       ctx.fillStyle = "#2c1608";
       ctx.beginPath();
