@@ -70,14 +70,14 @@
       margin: 0 auto;
     }
 
-    /* 2. Vintage Polaroid with Festive Caption */
+    /* 2. Vintage Polaroid with Typewriter Caption */
     .polaroid-wrap {
       margin: 0 auto 24px;
       max-width: 420px;
     }
     .polaroid {
       background: #fffdf9;
-      padding: 12px 12px 16px;
+      padding: 12px 14px 18px;
       border: 1px solid #d8c8aa;
       border-radius: 4px;
       box-shadow: 0 8px 20px rgba(36, 19, 8, .22), 0 2px 4px rgba(36, 19, 8, .12);
@@ -103,22 +103,19 @@
       filter: sepia(.14) contrast(1.06);
     }
     .polaroid-cap {
-      margin-top: 11px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: var(--holly);
-      letter-spacing: .01em;
+      margin-top: 12px;
+      font-family: "Courier New", Courier, "Lucida Console", monospace;
+      font-size: .88rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+      letter-spacing: -.01em;
     }
     .polaroid-cap .sig {
-      font-style: italic;
-      color: var(--pine);
-      font-weight: 800;
-    }
-    .polaroid-cap .orn {
-      color: var(--harvest);
-      margin: 0 5px;
-      font-size: .9rem;
+      display: block;
+      margin-top: 4px;
+      color: var(--holly);
+      font-weight: 900;
     }
 
     /* 3. Lore Section (Right below photo) */
@@ -298,7 +295,8 @@
           <img src="macho-festivus.jpg" alt="Angelo Poffo and young Randy Poffo lifting dumbbells in Downers Grove, Illinois" />
         </div>
         <figcaption class="polaroid-cap">
-          <span class="orn">&#10022;</span>Happy Festivus. <span class="sig">The Poffos.</span><span class="orn">&#10022;</span>
+          May your grievances be short and your Feats of Strength undefeated.
+          <span class="sig">Happy Festivus from the Poffos.</span>
         </figcaption>
       </div>
     </figure>
