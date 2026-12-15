@@ -12,12 +12,12 @@
   <meta property="og:title" content="Happy Festivus from the Poffos" />
   <meta property="og:description" content="May your list of grievances be short and your Feats of Strength undefeated. Help us build a 7-foot bronze &ldquo;Macho Man&rdquo; Randy Savage statue at the Downers Grove Main Street Train Station in 2027." />
   <meta property="og:url" content="https://poffofamilyfestivus.com/" />
-  <meta property="og:image" content="https://poffofamilyfestivus.com/poffo-festivus-card2.png" />
-  <meta property="og:image:alt" content="Poffo Family Festivus Polaroid Card - Angelo Poffo and young Randy Poffo lifting weights" />
+  <meta property="og:image" content="https://poffofamilyfestivus.com/og-festivus.png" />
+  <meta property="og:image:alt" content="Poffo Family Festivus - Downers Grove, IL Est. 1969" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Happy Festivus from the Poffos" />
   <meta name="twitter:description" content="May your list of grievances be short and your Feats of Strength undefeated. Happy Festivus from the Poffos." />
-  <meta name="twitter:image" content="https://poffofamilyfestivus.com/poffo-festivus-card2.png" />
+  <meta name="twitter:image" content="https://poffofamilyfestivus.com/og-festivus.png" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233e2212'/%3E%3Crect x='29' y='10' width='6' height='42' rx='2' fill='%23cbd5e1'/%3E%3Crect x='16' y='50' width='32' height='5' rx='2.5' fill='%23d97706'/%3E%3C/svg%3E" />
   <style>
@@ -573,7 +573,7 @@
     <section class="pledge-sec">
       <p class="pledge-sub">This is a pledge only. No donations are collected today.</p>
       <div class="thermo">
-        <div class="thermo-headline" id="raised">$0 pledged from 0 supporters</div>
+        <div class="thermo-headline" id="raised">$0.00 pledged from 0 supporters</div>
         <p class="thermo-pitch">Help us reach our $30,000.00 fundraising pledge goal.</p>
         <div class="track"><div class="fill" id="fill"></div></div>
         <div class="thermo-foot">
@@ -821,31 +821,37 @@
       const btn = document.getElementById("shareChatBtn");
       btn.disabled = true;
       showStatus("Preparing Polaroid card...");
+      const fullShareMessage = `${shareText}\n\n${shareUrl}`;
       try {
         const file = await buildGroupChatFile();
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
             title: "Happy Festivus from the Poffos",
-            text: `${shareText} poffofamilyfestivus.com`
+            text: fullShareMessage,
+            url: shareUrl
           });
           shareStatus.textContent = "";
           return;
         }
         if (navigator.share) {
-          await navigator.share({ title: "Happy Festivus from the Poffos", text: shareText, url: shareUrl });
+          await navigator.share({
+            title: "Happy Festivus from the Poffos",
+            text: shareText,
+            url: shareUrl
+          });
           shareStatus.textContent = "";
           return;
         }
-        await navigator.clipboard.writeText(`${shareText} poffofamilyfestivus.com`);
+        await navigator.clipboard.writeText(fullShareMessage);
         showStatus("Copied card & link — paste into your group chat!");
       } catch (err) {
         if (!err || err.name !== "AbortError") {
           try {
-            await navigator.clipboard.writeText(`${shareText} poffofamilyfestivus.com`);
+            await navigator.clipboard.writeText(fullShareMessage);
             showStatus("Copied card & link — paste into your group chat!");
           } catch {
-            showStatus("Copy link to share: poffofamilyfestivus.com");
+            showStatus("Copy link to share: " + shareUrl);
           }
         } else {
           shareStatus.textContent = "";
