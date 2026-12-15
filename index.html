@@ -267,7 +267,7 @@
       color: var(--burnt);
     }
 
-    /* 5. Pledge Form */
+    /* 5. Pledge Form & Thermometer */
     .pledge-sec {
       text-align: left;
       margin-bottom: 24px;
@@ -281,12 +281,54 @@
       margin-bottom: 12px;
       font-weight: 700;
     }
-    .thermo { background: var(--cream-alt); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
-    .thermo-top { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: .85rem; }
-    .raised { font-weight: 900; color: var(--burnt); }
-    .goal { color: var(--muted); font-weight: 700; }
-    .track { height: 11px; background: #dfd0b4; border-radius: 999px; overflow: hidden; border: 1px solid #c7b28e; }
-    .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--burnt), var(--harvest)); transition: width .8s ease; }
+    .thermo {
+      background: var(--cream-alt);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .thermo-headline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1rem, 4vw, 1.16rem);
+      font-weight: 900;
+      color: var(--burnt);
+      line-height: 1.3;
+    }
+    .thermo-pitch {
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--body);
+      margin-top: 4px;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+    .track {
+      height: 13px;
+      background: #dfd0b4;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #c7b28e;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burnt), var(--harvest));
+      transition: width .8s ease;
+    }
+    .thermo-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    .pct { color: var(--pine); }
+    .goal { color: var(--muted); }
+
     .field { margin-bottom: 10px; }
     label { display: block; font-size: .74rem; font-weight: 800; color: var(--body); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .05em; }
     input[type="text"],
@@ -531,8 +573,13 @@
     <section class="pledge-sec">
       <p class="pledge-sub">This is a pledge only. No donations are collected today.</p>
       <div class="thermo">
-        <div class="thermo-top"><span class="raised" id="raised">$0 pledged</span><span class="goal">Goal: $50,000.00</span></div>
+        <div class="thermo-headline" id="raised">$0 pledged from 0 supporters</div>
+        <p class="thermo-pitch">Help us reach our $30,000.00 fundraising pledge goal.</p>
         <div class="track"><div class="fill" id="fill"></div></div>
+        <div class="thermo-foot">
+          <span class="pct" id="pctText">0.0% of $30,000.00 goal</span>
+          <span class="goal">Goal: $30,000.00</span>
+        </div>
       </div>
       <form id="form">
         <div class="field"><label for="name">Your Name</label><input id="name" type="text" placeholder="Angelo Poffo" required /></div>
@@ -616,7 +663,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsf7BZYBWoM6as5p8yqTAcpg6CFnVeBSRLZInAY2ikSxvj-Yma7GHU5_ahzEdH4y4/exec";
-    const GOAL = 50000;
+    const GOAL = 30000;
 
     // 0. Share Helpers (Stitched Crest + Polaroid Canvas + Group Chat + IG Story)
     const shareStatus = document.getElementById("shareStatus");
@@ -883,19 +930,42 @@
     stage.addEventListener("click", toggleStatue);
 
     // 5. Thermometer & Pledge Form
-    const raisedEl = document.getElementById("raised"), fillEl = document.getElementById("fill"), msgEl = document.getElementById("msg"), subBtn = document.getElementById("sub");
+    const raisedEl = document.getElementById("raised");
+    const pctEl = document.getElementById("pctText");
+    const fillEl = document.getElementById("fill");
+    const msgEl = document.getElementById("msg");
+    const subBtn = document.getElementById("sub");
     let currentTotal = 0;
+    let currentSupporters = 0;
 
-    function setThermo(total) {
+    function formatMoney(val) {
+      return "$" + Number(val || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function setThermo(total, supporters = currentSupporters) {
       currentTotal = Number(total) || 0;
-      raisedEl.textContent = "$" + currentTotal.toLocaleString("en-US", { maximumFractionDigits: 0 }) + " pledged";
-      fillEl.style.width = Math.min((currentTotal / GOAL) * 100, 100) + "%";
+      currentSupporters = Math.max(0, parseInt(supporters, 10) || 0);
+      const supporterWord = currentSupporters === 1 ? "supporter" : "supporters";
+      const pct = (currentTotal / GOAL) * 100;
+      const pctDisplay = Math.min(pct, 100).toFixed(1);
+
+      raisedEl.textContent = `${formatMoney(currentTotal)} pledged from ${currentSupporters.toLocaleString("en-US")} ${supporterWord}`;
+      pctEl.textContent = `${pctDisplay}% of $30,000.00 goal`;
+      fillEl.style.width = Math.min(pct, 100) + "%";
     }
 
     async function loadTotal() {
       try {
-        const d = await (await fetch(SCRIPT_URL)).json();
-        setThermo(d.total ?? d.totalPledged ?? d.sum ?? 0);
+        const res = await fetch(SCRIPT_URL);
+        const d = await res.json();
+        const total = typeof d === "number" ? d : (d.total ?? d.totalPledged ?? d.sum ?? 0);
+        const supporters = typeof d === "object" && d !== null
+          ? (d.supporters ?? d.supporterCount ?? d.donors ?? d.donorCount ?? d.count ?? d.pledges ?? 0)
+          : 0;
+        setThermo(total, supporters);
       } catch {}
     }
     loadTotal();
@@ -919,7 +989,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, email, yes: "Yes", amount, source: "poffofamilyfestivus.com" })
         });
-        setThermo(currentTotal + amount);
+        setThermo(currentTotal + amount, currentSupporters + 1);
         msgEl.textContent = `It's a Festivus Miracle! Your $${amount.toLocaleString()} pledge is locked in. When we're ready to collect donations, we'll be in touch.`;
         msgEl.className = "msg ok";
         e.target.reset();
