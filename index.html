@@ -940,6 +940,7 @@
     const fillEl = document.getElementById("fill");
     const msgEl = document.getElementById("msg");
     const subBtn = document.getElementById("sub");
+    const pledgeAudio = new Audio("festivus-miracle.mp3");
     let currentTotal = 0;
     let currentSupporters = 0;
 
@@ -994,6 +995,8 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, email, yes: "Yes", amount, source: "poffofamilyfestivus.com" })
         });
+        pledgeAudio.currentTime = 0;
+        pledgeAudio.play().catch(() => {});
         setThermo(currentTotal + amount, currentSupporters + 1);
         msgEl.textContent = `It's a Festivus Miracle! Your $${amount.toLocaleString()} pledge is locked in. When we're ready to collect donations, we'll be in touch.`;
         msgEl.className = "msg ok";
