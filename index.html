@@ -667,8 +667,8 @@
 
     // 0. Share Helpers (Stitched Crest + Polaroid Canvas + Group Chat + IG Story)
     const shareStatus = document.getElementById("shareStatus");
-    const shareUrl = "https://poffofamilyfestivus.com";
-    const shareText = "May your list of grievances be short and your Feats of Strength undefeated.";
+    const shareUrl = "https://poffofamilyfestivus.com/";
+    const shareText = "Decades before Frank Costanza pulled an aluminum pole out of the crawlspace, the Poffo family was already perfecting feats of strength in Downers Grove, Illinois.";
 
     function showStatus(msg) {
       shareStatus.textContent = msg;
@@ -828,8 +828,7 @@
           await navigator.share({
             files: [file],
             title: "Happy Festivus from the Poffos",
-            text: fullShareMessage,
-            url: shareUrl
+            text: fullShareMessage
           });
           shareStatus.textContent = "";
           return;
